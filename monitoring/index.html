@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Monitor - Dark Theme</title>
+    <link rel="stylesheet" href="../css/site-shell.css?v=20261105-3">
+    <script src="../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+
+        .header {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.7;
+            margin-bottom: 5px;
+            color: #a0a0a0;
+        }
+
+        .last-updated {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: #1a1f3a;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 1px solid #2a2f4a;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #2a2f4a;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #0f1429;
+            color: #ffffff;
+        }
+
+        .login-container input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .login-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* 2행 3열 그리드 */
+        .servers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 2400px;
+            margin: 0 auto;
+        }
+
+        /* 서버 카드 - 어두운 테마 */
+        .server-card {
+            background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2a2f4a;
+        }
+
+        .server-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .server-card.online::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .server-card.offline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8787);
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .server-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2a2f4a;
+        }
+
+        .server-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .server-status {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .server-status.online {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .server-status.offline {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .server-type {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 8px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        /* 메트릭 그리드 */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .metric-item {
+            background: rgba(15, 20, 41, 0.6);
+            padding: 8px 10px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            border: 1px solid #2a2f4a;
+        }
+
+        .metric-label {
+            font-size: 0.75em;
+            color: #a0a0a0;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        /* GPU 섹션 */
+        .gpu-section {
+            margin-top: 12px;
+        }
+
+        .gpu-header {
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .gpu-header::before {
+            content: '🎮';
+            margin-right: 6px;
+        }
+
+        .gpu-card {
+            background: rgba(15, 20, 41, 0.6);
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            border-left: 3px solid #00ff88;
+            border: 1px solid #2a2f4a;
+        }
+
+        .gpu-name {
+            font-weight: bold;
+            font-size: 0.85em;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .gpu-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            font-size: 0.75em;
+        }
+
+        .gpu-metric {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gpu-metric-label {
+            color: #a0a0a0;
+            font-size: 0.9em;
+        }
+
+        .gpu-metric-value {
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        /* Top 프로세스 섹션 */
+        .processes-section {
+            margin-top: 12px;
+        }
+
+        .processes-header {
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .processes-header::before {
+            content: '⚡';
+            margin-right: 6px;
+        }
+
+        .process-item {
+            background: rgba(15, 20, 41, 0.6);
+            padding: 6px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #ffd93d;
+            border: 1px solid #2a2f4a;
+            font-size: 0.8em;
+        }
+
+        .process-command {
+            font-weight: 600;
+            color: #ffffff;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .process-stats {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9em;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .process-cpu, .process-mem {
+            color: #a0a0a0;
+        }
+
+        /* 노드 섹션 */
+        .nodes-section {
+            margin-top: 12px;
+        }
+
+        .nodes-header {
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nodes-header::before {
+            content: '🖥️';
+            margin-right: 6px;
+        }
+
+        .node-item {
+            background: rgba(15, 20, 41, 0.6);
+            padding: 6px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #00d4ff;
+            border: 1px solid #2a2f4a;
+            font-size: 0.8em;
+        }
+
+        .node-name {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .node-state {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .node-state.idle,
+        .node-state.up {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+
+        .node-state.alloc {
+            background: rgba(255, 217, 61, 0.2);
+            color: #ffd93d;
+            border: 1px solid #ffd93d;
+        }
+
+        .node-state.down {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        /* Uptime 정보 */
+        .uptime-info {
+            margin-top: 10px;
+            padding: 6px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 6px;
+            font-size: 0.75em;
+            color: #667eea;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        /* 로딩 */
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+            margin-top: 100px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(102, 126, 234, 0.3);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 반응형 */
+        @media (max-width: 1600px) {
+            .servers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .servers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <!-- 로그인 화면 -->
+    <div id="loginScreen" class="login-container">
+        <h2>Server Monitor Login</h2>
+        <input type="password" id="passwordInput" placeholder="Enter Password" autofocus>
+        <button onclick="login()">Login</button>
+        <div id="errorMessage" class="error-message"></div>
+    </div>
+
+    <!-- 메인 화면 -->
+    <div id="mainScreen" class="hidden">
+        <div class="header">
+            <h1>🖥️ Server Monitoring Dashboard</h1>
+            <div class="subtitle">Real-time monitoring of 6 servers</div>
+            <div class="last-updated" id="lastUpdated">Last updated: Loading...</div>
+        </div>
+
+        <div class="servers-grid" id="serversGrid">
+            <!-- 서버 카드들이 여기에 동적으로 생성됩니다 -->
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '';
+        let apiToken = null;
+        let updateInterval = null;
+
+        // 로그인
+        async function login() {
+            const password = document.getElementById('passwordInput').value;
+            const errorDiv = document.getElementById('errorMessage');
+
+            try {
+                const response = await fetch(`${API_URL}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    apiToken = data.token;
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainScreen').classList.remove('hidden');
+                    startMonitoring();
+                } else {
+                    errorDiv.textContent = 'Invalid password';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Connection error: ' + error.message;
+            }
+        }
+
+        // Enter 키로 로그인
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // 모니터링 시작
+        function startMonitoring() {
+            updateServers();
+            updateInterval = setInterval(updateServers, 5000); // 5초마다 업데이트
+        }
+
+        // 날짜/시간 포맷팅
+        function formatDateTime(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            return `${year}${month}${day}_${hours}${minutes}${seconds}`;
+        }
+
+        // 서버 데이터 가져오기
+        async function updateServers() {
+            try {
+                const response = await fetch(`${API_URL}/api/servers`, {
+                    headers: {
+                        'X-API-Token': apiToken
+                    }
+                });
+
+                const servers = await response.json();
+                renderServers(servers);
+                
+                // 업데이트 시간 표시
+                const now = new Date();
+                document.getElementById('lastUpdated').textContent = 
+                    `Updated: ${formatDateTime(now)}`;
+            } catch (error) {
+                console.error('Error fetching server data:', error);
+            }
+        }
+
+        // 서버 카드 렌더링
+        function renderServers(servers) {
+            const grid = document.getElementById('serversGrid');
+            
+            // 서버 순서: RTX, Surge, Omen3 / Storm, TyData, Ocean / DS1, DS2, DeepSea (3행 3열)
+            const serverOrder = ['rtx6k', 'surge', 'omen3', 'storm', 'tydata', 'ocean', 'ds1', 'ds2', 'deepsea'];
+            // 목록에 없는 서버도 뒤에 이어서 렌더링
+            const orderedIds = serverOrder.filter(id => servers[id])
+                .concat(Object.keys(servers).filter(id => !serverOrder.includes(id)));
+
+            grid.innerHTML = orderedIds.map(serverId => {
+                const server = servers[serverId];
+                if (!server) return '';
+
+                const isOnline = server.status === 'online';
+                
+                return `
+                    <div class="server-card ${server.status}">
+                        <div class="server-header">
+                            <div>
+                                <span class="server-name">${server.name}</span>
+                                <span class="server-type">${server.type}</span>
+                            </div>
+                            <span class="server-status ${server.status}">${server.status}</span>
+                        </div>
+
+                        ${isOnline ? `
+                            <!-- 기본 메트릭 -->
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <div class="metric-label">CPU Usage</div>
+                                    <div class="metric-value">${server.cpu !== undefined ? server.cpu.toFixed(1) + '%' : 'N/A'}</div>
+                                </div>
+                                
+                                <div class="metric-item">
+                                    <div class="metric-label">Memory</div>
+                                    <div class="metric-value">${server.memory ? server.memory.percent.toFixed(1) + '%' : 'N/A'}</div>
+                                </div>
+                                
+                                <div class="metric-item">
+                                    <div class="metric-label">Load (1m)</div>
+                                    <div class="metric-value">${server.load ? server.load['1min'] : 'N/A'}</div>
+                                </div>
+                                
+                                <div class="metric-item">
+                                    <div class="metric-label">Disk (/)</div>
+                                    <div class="metric-value">${server.disk ? server.disk.percent : 'N/A'}</div>
+                                </div>
+                            </div>
+
+                            <!-- 메모리 상세 정보 -->
+                            ${server.memory ? `
+                                <div class="metric-item" style="margin-bottom: 10px;">
+                                    <div class="metric-label">Memory Details</div>
+                                    <div class="metric-value" style="font-size: 0.9em;">
+                                        ${(server.memory.used / 1024).toFixed(1)}G / ${(server.memory.total / 1024).toFixed(1)}G
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            <!-- Top 프로세스 -->
+                            ${server.top_processes && server.top_processes.length > 0 ? `
+                                <div class="processes-section">
+                                    <div class="processes-header">Top Processes</div>
+                                    ${server.top_processes.map(proc => `
+                                        <div class="process-item">
+                                            <span class="process-command">${proc.command}</span>
+                                            <div class="process-stats">
+                                                <span class="process-cpu">CPU: ${proc.cpu.toFixed(1)}%</span>
+                                                <span class="process-mem">MEM: ${proc.mem.toFixed(1)}%</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <!-- GPU 정보 -->
+                            ${server.gpus && server.gpus.length > 0 ? `
+                                <div class="gpu-section">
+                                    <div class="gpu-header">GPU Information</div>
+                                    ${server.gpus.map(gpu => `
+                                        <div class="gpu-card">
+                                            <div class="gpu-name">GPU ${gpu.index}: ${gpu.name}</div>
+                                            <div class="gpu-metrics">
+                                                <div class="gpu-metric">
+                                                    <span class="gpu-metric-label">Util</span>
+                                                    <span class="gpu-metric-value">${gpu.utilization}%</span>
+                                                </div>
+                                                <div class="gpu-metric">
+                                                    <span class="gpu-metric-label">Memory</span>
+                                                    <span class="gpu-metric-value">${gpu.memory_used}MB</span>
+                                                </div>
+                                                <div class="gpu-metric">
+                                                    <span class="gpu-metric-label">Temp</span>
+                                                    <span class="gpu-metric-value">${gpu.temperature}°C</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <!-- 노드 정보 -->
+                            ${server.nodes && server.nodes.length > 0 ? `
+                                <div class="nodes-section">
+                                    <div class="nodes-header">Cluster Nodes</div>
+                                    ${server.nodes.map(node => `
+                                        <div class="node-item">
+                                            <span class="node-name">${node.name}</span>
+                                            <span class="node-state ${node.state.toLowerCase()}">${node.state}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <!-- NFS 클라이언트 (Ocean only) -->
+                            ${server.nfs_clients && server.nfs_clients.length > 0 ? `
+                                <div class="nodes-section">
+                                    <div class="nodes-header">NFS Clients (${server.nfs_clients.length})</div>
+                                    ${server.nfs_clients.slice(0, 8).map(client => `
+                                        <div class="node-item">
+                                            <span class="node-name">${client.hostname}</span>
+                                            <span class="node-state" style="background: rgba(0, 212, 255, 0.2); color: #00d4ff; border: 1px solid #00d4ff;">${client.ip}</span>
+                                        </div>
+                                    `).join('')}
+                                    ${server.nfs_clients.length > 8 ? `
+                                        <div style="text-align: center; margin-top: 5px; font-size: 0.75em; color: #a0a0a0;">
+                                            +${server.nfs_clients.length - 8} more clients
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+
+                            <!-- Uptime -->
+                            ${server.uptime ? `
+                                <div class="uptime-info">⏱️ ${server.uptime}</div>
+                            ` : ''}
+                        ` : `
+                            <div style="text-align: center; color: #ff6b6b; padding: 40px;">
+                                Server is offline
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

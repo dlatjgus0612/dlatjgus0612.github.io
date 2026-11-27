@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Local WeatherNext 2 inference for Typhoon Khanun (2023): three ensemble layouts tracked with the official direct tracker and GVT, scored against IBTrACS.">
+    <title>WeatherNext 2 · Typhoon Khanun | Seohyeon IM</title>
+    <link rel="stylesheet" href="../../css/site-shell.css?v=20261105-3">
+    <script src="../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        .container { margin: 0 auto; }
+        .breadcrumb span { margin: 0 8px; }
+        .header .wn-lede { max-width: 62ch; margin-top: 12px; font-size: 19px; line-height: 1.5; color: var(--pg-ink); }
+        .wn-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 32px; margin: 32px 0 0; }
+        .wn-facts dt { color: var(--pg-muted); font-size: 14px; }
+        .wn-facts dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .wn-section { margin-top: 88px; }
+        .wn-section h2 { margin: 0 0 20px; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; }
+        .wn-section p, .wn-section li { max-width: 68ch; }
+        .wn-figure { margin: 56px 0 0; }
+        .wn-figure button { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
+        .wn-figure img { display: block; width: 100%; height: auto; }
+        .wn-figure figcaption { margin-top: 10px; color: var(--pg-muted); font-size: 15px; }
+        .wn-caveat { margin-top: 24px; padding: 16px 20px; background: var(--pg-panel-strong); font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        th, td { padding: 12px 16px 12px 0; text-align: left; border-bottom: 1px solid #c9c3b9; vertical-align: top; }
+        th { color: var(--pg-muted); font-size: 14px; font-weight: 600; }
+        td.num, th.num { text-align: right; white-space: nowrap; }
+        .wn-best { font-weight: 700; }
+        .wn-findings { padding-left: 20px; }
+        .wn-findings li + li { margin-top: 10px; }
+        .wn-steps { padding-left: 22px; }
+        .wn-steps li + li { margin-top: 14px; }
+        .wn-steps strong { display: block; }
+        .wn-code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .wn-code { min-width: 0; }
+        .wn-code h3 { margin: 0 0 8px; font-size: 17px; }
+        .wn-code p { margin: 0 0 10px; color: var(--pg-muted); font-size: 15px; }
+        pre { margin: 0; padding: 16px 18px; overflow-x: auto; background: #111417; color: #e6e6e6; font-size: 13.5px; line-height: 1.55; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .wn-source { margin-top: 20px; color: var(--pg-muted); font-size: 15px; }
+        .wn-viewer { width: min(1400px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; background: transparent; }
+        .wn-viewer::backdrop { background: rgba(10, 10, 10, 0.88); }
+        .wn-viewer img { display: block; max-width: 100%; max-height: calc(100svh - 96px); margin: 0 auto; background: #fff; }
+        .wn-viewer button { display: block; min-height: 44px; margin: 8px 0 0 auto; padding: 0 4px; border: 0; background: none; color: #ededed; font: inherit; font-weight: 600; cursor: pointer; }
+        .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; max-width: 1180px; margin: 0 auto; padding: 40px clamp(20px, 3vw, 32px) 32px; color: var(--pg-muted); font-size: 15px; }
+        .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+        .site-footer a { color: var(--pg-ink); text-decoration: none; }
+        .site-footer a:hover { color: var(--pg-accent); }
+        @media (max-width: 860px) {
+            .wn-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .wn-code-grid { grid-template-columns: minmax(0, 1fr); }
+            th, td { padding-right: 10px; font-size: 15px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <main class="container">
+        <a href="../../#directories" class="back-link">← 돌아가기</a>
+
+        <header class="header">
+            <h1>WeatherNext 2 · Typhoon Khanun</h1>
+            <p class="wn-lede">Local inference of Google DeepMind's WeatherNext 2 on Typhoon Khanun, initialized 2023-07-31 12 UTC and run to +240 h. Three ensemble layouts are tracked with the official direct tracker and with GVT, then scored against IBTrACS v04r01.</p>
+            <dl class="wn-facts">
+                <div><dt>Case</dt><dd>Khanun 2023, 23.4°N 131.1°E</dd></div>
+                <div><dt>Initialization</dt><dd>2023-07-31 12 UTC</dd></div>
+                <div><dt>Lead time</dt><dd>0–240 h, every 6 h</dd></div>
+                <div><dt>Weights</dt><dd>WeatherNext 2 base &lt;2025, checkpoints 1–4</dd></div>
+            </dl>
+        </header>
+
+        <div class="breadcrumb">
+            <a href="../../#directories">AI-MODELS</a><span>/</span>WeatherNext2
+        </div>
+
+        <figure class="wn-figure">
+            <button type="button" data-open-figure aria-label="Open the Khanun ensemble track figure full size">
+                <img src="khanun_20230731T12_ensemble_tracks.webp" width="3169" height="2535" alt="Six maps of Typhoon Khanun ensemble tracks from 2023-07-31 12 UTC to +240 h. Top row uses the official WeatherNext direct tracker, bottom row uses GVT. Columns A, B and C are the three ensemble layouts, each with member tracks, the ensemble mean and the IBTrACS best track in black.">
+            </button>
+            <figcaption>Ensemble tracks, +0 to +240 h. Top: official WeatherNext direct tracker (ensemble mean in red). Bottom: GVT (ensemble mean in green). Black: IBTrACS v04r01. Star: initialization.</figcaption>
+        </figure>
+
+        <section class="wn-section" aria-labelledby="results-title">
+            <h2 id="results-title">Track error by ensemble layout</h2>
+            <div class="wn-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Layout</th>
+                            <th>Members</th>
+                            <th class="num">Direct tracker</th>
+                            <th class="num">GVT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A · checkpoints 1–4 × seed 0</td>
+                            <td>4</td>
+                            <td class="num wn-best">72 km</td>
+                            <td class="num wn-best">72 km</td>
+                        </tr>
+                        <tr>
+                            <td>B · checkpoints 1–4 × seeds 0–1</td>
+                            <td>8</td>
+                            <td class="num">74 km</td>
+                            <td class="num wn-best">72 km</td>
+                        </tr>
+                        <tr>
+                            <td>C · checkpoint 1 × seeds 0–7</td>
+                            <td>8</td>
+                            <td class="num">130 km</td>
+                            <td class="num">120 km</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="wn-source">Mean great-circle distance between the ensemble-mean track and IBTrACS at 6-hourly leads.</p>
+            <p class="wn-caveat">The &lt;2025 weights were trained on data through 2024, so Khanun (2023) is not a leakage-free evaluation.</p>
+        </section>
+
+        <section class="wn-section" aria-labelledby="findings-title">
+            <h2 id="findings-title">What the runs show</h2>
+            <ul class="wn-findings">
+                <li>Mixing checkpoints gives the closest mean track: 72 km for A, and 72–74 km for B. A second seed per checkpoint did not lower the error.</li>
+                <li>One checkpoint with eight seeds (C) spreads far wider: members run west to the China coast and north past 45°N, and the mean error rises to 120–130 km.</li>
+                <li>GVT matches or beats the official direct tracker in every layout.</li>
+            </ul>
+        </section>
+
+        <section class="wn-section" aria-labelledby="pipeline-title">
+            <h2 id="pipeline-title">Pipeline</h2>
+            <ol class="wn-steps">
+                <li><strong>Input</strong>Two analyses (T−6 h and T) on a global 0.25° grid, 13 pressure levels from 50 to 1000 hPa, from ECMWF MARS (HRES), CDS (ERA5), ECMWF Open Data or a pre-merged GRIB. One shared input serves both WeatherNext 2 and WeatherNext Cyclones.</li>
+                <li><strong>Inference</strong>WeatherNext 2 base or Cyclones weights, checkpoints 1–4 and any seed, rolled out every 6 h to +240 h. Members run concurrently when the GPU has room, and completed members are skipped, so runs resume.</li>
+                <li><strong>Tracking</strong>The official WeatherNext direct tracker, and GVT on relative vorticity written out from the same forecast.</li>
+                <li><strong>Evaluation</strong>Great-circle track error of the ensemble mean against IBTrACS, plus intensity error for both trackers.</li>
+                <li><strong>Plots</strong>The three layouts side by side, direct tracker against GVT.</li>
+            </ol>
+        </section>
+
+        <section class="wn-section" aria-labelledby="code-title">
+            <h2 id="code-title">Code</h2>
+            <div class="wn-code-grid">
+                <div class="wn-code">
+                    <h3>Run the experiment suite</h3>
+                    <p>One command per experiment; the same command resumes a stopped run.</p>
+<pre><code>conda activate wnx2
+
+# Download and merge T-6h/T analyses, build the 0.25° input
+python -m src.run_weathernext prepare \
+  --input mars --date 20230731 --time 12
+
+python main.py plan
+python main.py run --experiment base_2025 --stage all   # inference → GVT → plot
+python main.py status</code></pre>
+                </div>
+                <div class="wn-code">
+                    <h3>Experiments</h3>
+                    <p>Cyclones weights from two training cut-offs, and the base model with both trackers.</p>
+<pre><code>experiments:
+  cyclone_2023:
+    model: cyclones
+    weight_year: 2023
+    tracker: official_direct_tracker
+  cyclone_2025:
+    model: cyclones
+    weight_year: 2025
+    tracker: official_direct_tracker
+  base_2025:
+    model: weathernext2
+    weight_year: 2025
+    tracker: [official_direct_tracker, gvt]</code></pre>
+                </div>
+                <div class="wn-code">
+                    <h3>Ensemble layouts</h3>
+                    <p>Each member is a (checkpoint, seed) pair.</p>
+<pre><code>GROUPS = {
+    "checkpoint4_seed0": [(checkpoint, 0) for checkpoint in range(1, 5)],
+    "checkpoint4_seed0_1": [
+        (checkpoint, seed)
+        for checkpoint in range(1, 5)
+        for seed in range(2)
+    ],
+    "model1_seed0_7": [(1, seed) for seed in range(8)],
+}</code></pre>
+                </div>
+                <div class="wn-code">
+                    <h3>Track error</h3>
+                    <p>Ensemble mean against IBTrACS at 6-hourly leads.</p>
+<pre><code>def haversine_km(lat1, lon1, lat2, lon2):
+    radius = 6371.0
+    dlat = np.radians(lat2 - lat1)
+    dlon = np.radians(lon2 - lon1)
+    value = (np.sin(dlat / 2) ** 2
+             + np.cos(np.radians(lat1)) * np.cos(np.radians(lat2))
+             * np.sin(dlon / 2) ** 2)
+    return 2 * radius * np.arcsin(np.sqrt(value))
+
+def mean_error(mean, ibtracs):
+    observed = ibtracs[ibtracs["lead_hour"] % 6 == 0]
+    paired = mean.merge(observed, on="lead_hour",
+                        suffixes=("_forecast", "_obs"))
+    return float(haversine_km(paired["lat_obs"], paired["lon_obs"],
+                              paired["lat_forecast"], paired["lon_forecast"]).mean())</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="wn-section" aria-labelledby="versions-title">
+            <h2 id="versions-title">WeatherNext versions</h2>
+            <div class="wn-table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Version</th><th>Local inference</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>WeatherNext 2</td><td>Supported</td><td>Base and Cyclones weights, checkpoints 1–4</td></tr>
+                        <tr><td>WeatherNext 3</td><td>Not available</td><td>Google publishes forecast data, but not local model weights</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="wn-source">Source: ai-models-wnx (private repository).</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>Seohyeon IM · Korea Typhoon Research Institute</span>
+        <nav aria-label="Contact">
+            <a href="mailto:ish@typhoon.kr">ish@typhoon.kr</a>
+            <a href="https://github.com/dlatjgus0612" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://imsh0206.tistory.com/" target="_blank" rel="noopener">Blog</a>
+        </nav>
+    </footer>
+
+    <dialog class="wn-viewer" id="figure-viewer" aria-label="Khanun ensemble tracks, full size">
+        <img src="khanun_20230731T12_ensemble_tracks.webp" alt="Typhoon Khanun ensemble tracks, full size">
+        <button type="button" data-close-figure>Close</button>
+    </dialog>
+
+    <script>
+        (function () {
+            const viewer = document.getElementById('figure-viewer');
+            const open = document.querySelector('[data-open-figure]');
+            if (!viewer || !open || typeof viewer.showModal !== 'function') return;
+            open.addEventListener('click', () => viewer.showModal());
+            viewer.addEventListener('click', (event) => {
+                if (event.target === viewer || event.target.closest('[data-close-figure]')) viewer.close();
+            });
+        }());
+    </script>
+</body>
+</html>

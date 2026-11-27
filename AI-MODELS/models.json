@@ -1,0 +1,14 @@
+{
+  "_README": "AI-MODELS 연구 링크 편집 파일. models 배열에 {label, href} 추가. label=화면에 보일 텍스트(벤더 포함), href=링크 경로(보통 AI-MODELS/<폴더>). 여기에 없는 AI-MODELS/ 하위 폴더는 폴더명으로 자동 추가됨(css, realtime 제외). 수정 후 'node tools/generate-realtime-manifest.mjs' 실행.",
+  "models": [
+    { "label": "NVIDIA FourCastNet", "href": "AI-MODELS/Fourcastnet" },
+    { "label": "FourCastNet-v2", "href": "AI-MODELS/Fourcastnet-v2" },
+    { "label": "Huawei Cloud Pangu-Weather", "href": "AI-MODELS/Panguweather" },
+    { "label": "Fudan Univ. Fuxi", "href": "AI-MODELS/Fuxi" },
+    { "label": "Shanghai Univ. Fengwu", "href": "AI-MODELS/Fengwu" },
+    { "label": "Google DeepMind GraphCast", "href": "AI-MODELS/Graphcast" },
+    { "label": "Gencast", "href": "AI-MODELS/Gencast" },
+    { "label": "Microsoft Aurora", "href": "AI-MODELS/Aurora" },
+    { "label": "Google DeepMind WeatherNext 2", "href": "AI-MODELS/WeatherNext2" }
+  ]
+}

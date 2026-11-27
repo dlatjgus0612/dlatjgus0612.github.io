@@ -1,0 +1,19 @@
+{
+  "_README": "Ensemble 목록 편집 파일. years 객체에 연도별 항목 추가. 각 항목 {name, href}. name=화면 표시(번호 접두사 자유), href=폴더 경로 Ensemble/<연도>/<태풍>. 여기에 없는 Ensemble/<연도>/<태풍> 폴더는 자동 추가됨. 비어있는 연도는 표시 안 됨. 수정 후 'node tools/generate-realtime-manifest.mjs' 실행.",
+  "years": {
+    "2020": [
+      { "name": "09_MAYSAK", "href": "Ensemble/2020/MAYSAK" },
+      { "name": "10_HAISHEN", "href": "Ensemble/2020/HAISHEN" }
+    ],
+    "2022": [
+      { "name": "11_HINNAMNOR", "href": "Ensemble/2022/HINNAMNOR" }
+    ],
+    "2023": [
+      { "name": "06_KHANUN", "href": "Ensemble/2023/KHANUN" }
+    ],
+    "2024": [
+      { "name": "10_SHANSHAN", "href": "Ensemble/2024/SHANSHAN" },
+      { "name": "13_BEBINCA", "href": "Ensemble/2024/BEBINCA" }
+    ]
+  }
+}

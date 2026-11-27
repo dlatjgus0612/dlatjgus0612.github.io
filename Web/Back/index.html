@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back - 임서현 연구원</title>
+    <link rel="stylesheet" href="../../css/site-shell.css?v=20261105-3">
+    <script src="../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #edf0ff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #a8b8d0; text-decoration: none; transition: color 0.3s; }
+        .back-link:hover { color: #8fa2ff; }
+        .page-header { padding: 20px 0 6px; }
+        .page-header .kicker { margin: 0 0 8px; color: #8fa2ff; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.05em; text-transform: uppercase; }
+        .page-header h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+        .page-header p { margin: 10px 0 0; color: #8a93c4; }
+        .card-grid { display: grid; gap: 16px; margin-top: 26px; }
+        .card { padding: 20px; border: 1px solid #252d5c; border-radius: 10px; background: rgba(19, 24, 54, 0.8); }
+        .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+        .card p { margin: 0; color: #8a93c4; font-size: 0.95rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .chips span { padding: 4px 10px; border: 1px solid rgba(102, 126, 234, 0.4); border-radius: 999px; background: rgba(102, 126, 234, 0.12); color: #8fa2ff; font-size: 0.8rem; font-weight: 700; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
+        .service-grid figure { margin: 0; }
+        .service-grid a { display: block; border: 1px solid #252d5c; border-radius: 8px; overflow: hidden; background: #0a0e27; transition: border-color 0.3s, transform 0.3s; }
+        .service-grid a:hover { border-color: rgba(102, 126, 234, 0.7); transform: translateY(-2px); }
+        .service-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+        .service-grid figcaption { margin-top: 8px; font-size: 0.82rem; color: #edf0ff; font-weight: 700; }
+        .service-grid figcaption small { display: block; margin-top: 2px; color: #6f78a8; font-weight: 500; }
+    </style>
+    <link rel="stylesheet" href="../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../../" class="back-link">← 돌아가기</a>
+        <div class="page-header">
+            <p class="kicker">Web · Backend</p>
+            <h1>Backend &amp; Infrastructure</h1>
+            <p>Services, servers, and data plumbing behind the research web stack.</p>
+        </div>
+
+        <div class="card-grid">
+            <article class="card">
+                <h3>Services &amp; APIs</h3>
+                <p>The legacy typhoon service runs on a Spring backend; internal apps use
+                    Next.js/Node with SQLite; research pipelines and data collectors are Python.
+                    Each service is kept small and independently deployable.</p>
+                <div class="chips">
+                    <span>Spring</span>
+                    <span>Node.js / Next.js</span>
+                    <span>Python</span>
+                    <span>SQLite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Deployed services</h3>
+                <p>Four web services run behind the same Nginx front door, each on its own
+                    domain and certificate. Front-end details are on the
+                    <a href="../Front/" style="color:#8fa2ff;">Front</a> page.</p>
+                <div class="service-grid">
+                    <figure>
+                        <a href="../../assets/sites/ishsite.jpg" target="_blank" rel="noopener">
+                            <img src="../../assets/sites/ishsite.jpg" alt="ish.typhoon.kr research portal" loading="lazy">
+                        </a>
+                        <figcaption>ish.typhoon.kr<small>Static HTML · Nginx · realtime JSON manifests</small></figcaption>
+                    </figure>
+                    <figure>
+                        <a href="../../assets/sites/ktrisite.jpg" target="_blank" rel="noopener">
+                            <img src="../../assets/sites/ktrisite.jpg" alt="KTRI institute website" loading="lazy">
+                        </a>
+                        <figcaption>KTRI website<small>Institute public site · search API · live counters</small></figcaption>
+                    </figure>
+                    <figure>
+                        <a href="../../assets/sites/trcsite.jpg" target="_blank" rel="noopener">
+                            <img src="../../assets/sites/trcsite.jpg" alt="typhoon.kr Typhoon Research Center service" loading="lazy">
+                        </a>
+                        <figcaption>typhoon.kr<small>React SPA · Spring backend</small></figcaption>
+                    </figure>
+                    <figure>
+                        <a href="../../assets/sites/trcnet.jpg" target="_blank" rel="noopener">
+                            <img src="../../assets/sites/trcnet.jpg" alt="TRC-NET internal dashboard" loading="lazy">
+                        </a>
+                        <figcaption>TRC-NET<small>Next.js · Node · SQLite · PM2</small></figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Web server &amp; TLS</h3>
+                <p>Per-domain Nginx virtual hosts with individual SSL certificates and an HTTPS
+                    API proxy. Wildcard vhosts were removed so each service is isolated, and
+                    requests to unregistered hostnames are dropped at the server.</p>
+                <div class="chips">
+                    <span>Nginx</span>
+                    <span>SSL per domain</span>
+                    <span>Domain isolation</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Scheduling &amp; processes</h3>
+                <p>Recurring collection and post-processing run under cron, PM2, and systemd,
+                    with duplicate-run cleanup between schedulers. Collectors are idempotent —
+                    unique-path upserts and seen-record checks prevent duplicate ingestion.</p>
+                <div class="chips">
+                    <span>cron</span>
+                    <span>PM2</span>
+                    <span>systemd</span>
+                    <span>Idempotent collectors</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Data layer</h3>
+                <p>Large raw files stay on the filesystem while a metadata database (10 tables)
+                    indexes paths, models, data types, and timestamps — a hybrid that keeps
+                    1982–2025 legacy archives searchable without moving them. 16 scheduled jobs
+                    collect and post-process KMA, JTWC, RSMC, GK2A, OSTIA, and HYCOM data.</p>
+                <div class="chips">
+                    <span>Filesystem + metadata DB</span>
+                    <span>10 tables</span>
+                    <span>16 scheduled jobs</span>
+                    <span>1982–2025 backfill</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Monitoring</h3>
+                <p>A dashboard tracks server status, GPU utilization, cluster nodes, and process
+                    health, with OOM and resource-pressure issues diagnosed from collected
+                    metrics.</p>
+                <div class="chips">
+                    <span>Server dashboard</span>
+                    <span>GPU / node metrics</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</body>
+</html>

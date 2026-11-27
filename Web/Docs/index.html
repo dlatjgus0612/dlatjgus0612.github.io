@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs - 임서현 연구원</title>
+    <link rel="stylesheet" href="../../css/site-shell.css?v=20261105-3">
+    <script src="../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #edf0ff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #a8b8d0; text-decoration: none; transition: color 0.3s; }
+        .back-link:hover { color: #8fa2ff; }
+        .page-header { padding: 20px 0 6px; }
+        .page-header .kicker { margin: 0 0 8px; color: #8fa2ff; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.05em; text-transform: uppercase; }
+        .page-header h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+        .page-header p { margin: 10px 0 0; color: #8a93c4; }
+        .card-grid { display: grid; gap: 16px; margin-top: 26px; }
+        .card { padding: 20px; border: 1px solid #252d5c; border-radius: 10px; background: rgba(19, 24, 54, 0.8); }
+        .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+        .card p { margin: 0; color: #8a93c4; font-size: 0.95rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .chips span { padding: 4px 10px; border: 1px solid rgba(102, 126, 234, 0.4); border-radius: 999px; background: rgba(102, 126, 234, 0.12); color: #8fa2ff; font-size: 0.8rem; font-weight: 700; }
+        .note { margin-top: 20px; padding: 14px 16px; border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 10px; background: rgba(251, 191, 36, 0.08); color: #fcd34d; font-size: 0.9rem; }
+    </style>
+    <link rel="stylesheet" href="../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../../" class="back-link">← 돌아가기</a>
+        <div class="page-header">
+            <p class="kicker">Web · Docs</p>
+            <h1>Documentation System</h1>
+            <p>How the research and operations knowledge is recorded and kept usable.</p>
+        </div>
+
+        <div class="card-grid">
+            <article class="card">
+                <h3>Runbooks</h3>
+                <p>Per-server execution runbooks for the AI model pipeline — data merging,
+                    inference, tracker runs, and plotting commands — plus usage manuals for the
+                    vortex tracker and the legacy data server, so any run can be reproduced
+                    without tribal knowledge.</p>
+                <div class="chips">
+                    <span>Pipeline commands</span>
+                    <span>Tracker usage</span>
+                    <span>Data-server manual</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Knowledge base</h3>
+                <p>An Obsidian vault organized by project, with daily logs and weekly report
+                    decks. Experiment settings, environment setup (uv/conda), and debugging notes
+                    are linked so results stay traceable to the exact commands that produced
+                    them.</p>
+                <div class="chips">
+                    <span>Obsidian</span>
+                    <span>Daily / weekly logs</span>
+                    <span>Per-project notes</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Site content guide</h3>
+                <p>This portal itself is documented: a content guide explains how the JSON
+                    manifests (realtime forecasts, posters, tool links) drive each page, so new
+                    typhoons and posters are published by editing data files, not markup.</p>
+                <div class="chips">
+                    <span>CONTENT-GUIDE.md</span>
+                    <span>Manifest-driven publishing</span>
+                </div>
+            </article>
+        </div>
+
+        <p class="note">Internal manuals themselves are not published here — this page describes
+            the documentation system.</p>
+    </div>
+</body>
+</html>

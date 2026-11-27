@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Docker volumes (if mounted locally)
+mysql_data/
+
+# Uploads
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test coverage
+coverage/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+__pycache__
+migrations
+*.bak.*
+dist*
+
+*.png
+# realtime 생성물: tydata의 sync_realtime.py가 만들고 nginx가 이 폴더를 그대로 서빙함
+AI-MODELS/realtime/**/realtime-manifest.json
+AI-MODELS/realtime/**/realtime-meta.json

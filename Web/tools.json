@@ -1,0 +1,15 @@
+{
+  "_README": "Tools(Web) 링크 편집 파일. groups 객체에 그룹별 항목 추가. 각 항목 {label, href}. 그룹 키(예: Web, ETC)가 소제목이 됨. 여기에 없는 Web/ 하위 폴더는 ETC 그룹에 자동 추가됨. 수정 후 'node tools/generate-realtime-manifest.mjs' 실행.",
+  "groups": {
+    "Web": [
+      { "label": "Front", "href": "Web/Front" },
+      { "label": "Back", "href": "Web/Back" }
+    ],
+    "ETC": [
+      { "label": "Analysis", "href": "Web/Analysis" },
+      { "label": "Tools", "href": "Web/Tools" },
+      { "label": "Docs", "href": "Web/Docs" },
+      { "label": "Theory", "href": "Web/Theory" }
+    ]
+  }
+}

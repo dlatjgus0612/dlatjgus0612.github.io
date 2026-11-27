@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI realtime tropical cyclone forecast detail page.">
+  <title>AI realtime forecast detail</title>
+  <link rel="stylesheet" href="../css/typhoon.css">
+  <script src="../css/typhoon-loader.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="topbar" aria-label="Detail navigation">
+      <a class="brand" href="../../" aria-label="Researcher SeoHyeon-IM home">
+        <span class="brand-text">
+          <strong>SeoHyeon-IM</strong>
+          <small>Typhoon AI Research</small>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="../../">Home</a>
+        <a href="../">AI-MODELS</a>
+        <a href="https://github.com/dlatjgus0612" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:ish@typhoon.kr">Email</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="detail-page">
+    <p id="pageStatus" class="page-status" hidden></p>
+
+    <section class="detail-hero" aria-labelledby="typhoonTitle">
+      <div class="hero-copy">
+        <p class="section-kicker">Realtime AI forecast</p>
+        <h1 id="typhoonTitle">태풍 자료 로딩 중</h1>
+        <p id="typhoonSubtitle" class="hero-subtitle">Deep Learning Forecasting and Analysis</p>
+        <div class="hero-meta">
+          <span id="updateInfo">Updated: -</span>
+          <span id="generatedInfo">Manifest: -</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#dateSections">Forecast runs</a>
+          <a class="button button-secondary" href="#results-folder">Result files</a>
+        </div>
+      </div>
+
+      <aside class="status-panel" aria-label="Current realtime summary">
+        <div class="stat-grid">
+          <div>
+            <span>Latest run</span>
+            <strong id="latestRun">-</strong>
+          </div>
+          <div>
+            <span>Files</span>
+            <strong id="totalFiles">0</strong>
+          </div>
+          <div>
+            <span>Runs</span>
+            <strong id="totalRuns">0</strong>
+          </div>
+        </div>
+        <img id="latestPreview" alt="Latest forecast preview">
+      </aside>
+    </section>
+
+    <section class="archive-panel" aria-label="Realtime typhoon archive">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">Archive</p>
+          <h2>Realtime pages</h2>
+        </div>
+        <button id="refreshButton" type="button" class="button button-secondary">Refresh</button>
+      </div>
+      <div id="archiveNav" class="archive-nav"></div>
+    </section>
+
+    <section id="dateSections" class="date-stack" aria-label="Forecast image groups"></section>
+
+    <section class="results-layout" id="results-folder" aria-labelledby="resultsTitle">
+      <div class="file-list-container">
+        <div class="file-list-header">
+          <div>
+            <p class="section-kicker">Files</p>
+            <h2 id="resultsTitle">Result folder</h2>
+          </div>
+          <button class="compare-mode-toggle" id="compareToggle" type="button">Compare</button>
+        </div>
+        <div class="file-list" id="fileTree"></div>
+      </div>
+
+      <div class="preview-container" id="previewContainer">
+        <div class="preview-toolbar">
+          <strong>Preview</strong>
+          <span id="previewTitle">Select a file</span>
+        </div>
+        <img id="previewImage" src="" alt="Selected realtime result preview">
+        <div class="compare-container" id="comparePanel">
+          <img id="compareImage" class="compare-image" src="" alt="Compare realtime result preview">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Researcher Seohyeon IM</span>
+    <span>Korea Typhoon Research Institute (KTRI)</span>
+    <span class="footer-links">
+      <a href="https://github.com/dlatjgus0612" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ish@typhoon.kr">ish@typhoon.kr</a>
+    </span>
+  </footer>
+
+  <div id="imageOverlay" class="image-overlay" aria-hidden="true">
+    <button id="closeOverlay" type="button" aria-label="Close image preview">x</button>
+    <img id="overlayImg" src="" alt="Expanded realtime result">
+  </div>
+
+  <button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Scroll to top">↑</button>
+</body>
+</html>

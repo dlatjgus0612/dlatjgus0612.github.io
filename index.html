@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seohyeon IM, Korea Typhoon Research Institute: AI weather model forecasts for every named Northwest Pacific storm, research highlights and conference posters.">
+  <title>Seohyeon IM | AI typhoon forecasts</title>
+  <link rel="stylesheet" href="css/site-shell.css?v=20261105-5">
+  <link rel="stylesheet" href="css/main.css?v=20261105-5">
+  <script src="assets/js/site-shell.js?v=20261105-5" defer></script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <main id="content">
+    <section class="hero grain-field" aria-labelledby="hero-title">
+      <div class="field" aria-hidden="true">
+        <span class="glow glow-sea"></span>
+        <span class="glow glow-sand"></span>
+        <span class="glow glow-eye"></span>
+        <span class="grain"></span>
+      </div>
+      <div class="hero-core">
+        <h1 id="hero-title" class="masked">
+          <span class="line"><span>AI typhoon</span></span>
+          <span class="line"><span>forecasts</span></span>
+        </h1>
+        <p class="hero-lede">Seohyeon IM at the Korea Typhoon Research Institute runs AI weather models on every named Northwest Pacific storm and publishes each forecast run here.</p>
+        <a class="button" href="AI-MODELS/realtime/2026/cempaka.html" data-current-run-link>Open current run</a>
+      </div>
+    </section>
+
+    <section class="run" id="ai-prediction" aria-labelledby="run-title">
+      <div class="run-side reveal">
+        <h2 id="run-title">Current run</h2>
+        <a class="text-link" href="AI-MODELS/realtime/2026/cempaka.html" data-current-run-link data-run-link>Cempaka · all forecast runs</a>
+        <p class="run-note" data-run-note>Latest run 2026-11-08 00Z</p>
+        <dl class="run-defs">
+          <div><dt>Track</dt><dd>tropical cyclone tracks</dd></div>
+          <div><dt>MSLP</dt><dd>mean sea level pressure (hPa)</dd></div>
+          <div><dt>MWS</dt><dd>10 m mean wind speed (m/s)</dd></div>
+        </dl>
+        <p class="run-note">Models: GraphCast, Pangu-Weather, FourCastNet-v2, FuXi, FengWu-v2 and Aurora-2.5 fine-tuned, with more to be added.</p>
+      </div>
+      <div class="run-frames reveal" data-run-frames>
+        <figure class="frame is-lifted">
+          <a href="AI-MODELS/realtime/2026/11/11/multi_track_cempaka_20261111T00.png"><img src="AI-MODELS/realtime/2026/11/11/multi_track_cempaka_20261111T00.png" alt="Cempaka track forecast, run 2026-11-08 00Z" width="3569" height="2073"></a>
+          <figcaption><span>Track</span><span>11-08 00Z</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="season" aria-labelledby="season-title">
+      <div class="season-head reveal">
+        <h2 id="season-title">Every named storm</h2>
+        <p class="season-count" data-archive-count>Northwest Pacific, 2025 and 2026</p>
+        <div class="year-tabs" role="tablist" aria-label="Season" data-year-tabs></div>
+      </div>
+      <div class="shelf reveal" id="typhoon-archive-list" role="tabpanel" data-realtime-archive>
+        <a class="spine is-active" href="AI-MODELS/realtime/2026/cempaka.html"><span class="spine-name">Cempaka</span><span class="spine-tag">3 runs</span></a>
+      </div>
+      <p class="shelf-key"><span style="--key: var(--accent)">Current storm</span><span style="--key: var(--ink)">With AI forecast runs</span><span>No runs yet</span></p>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <h2 id="research-title" class="reveal">Research</h2>
+      <div class="facts-row reveal">
+        <dl class="facts">
+          <div><dt>Institute</dt><dd>Korea Typhoon Research Institute</dd></div>
+          <div><dt>Basin</dt><dd>Northwest Pacific</dd></div>
+          <div><dt>Archive</dt><dd>1982–2025</dd></div>
+        </dl>
+        <p class="statement">AI weather models evaluated for tropical cyclones: track and intensity skill, Bred Vector ensembles and XGBoost intensity correction, all through one automated pipeline.</p>
+      </div>
+
+      <div class="record-row">
+        <h3 class="record-word reveal">Highlights</h3>
+        <div class="records">
+          <article class="record reveal">
+            <h4>BV-perturbed AI ensemble for TC tracks</h4>
+            <p>Applied Bred Vector initial perturbations to AI weather models to evaluate ensemble predictability of tropical cyclone tracks over the Western North Pacific.</p>
+            <ul class="figures"><li lang="ko">2026 수로학회 우수 논문 발표상</li></ul>
+          </article>
+          <article class="record reveal">
+            <h4>Seven AI models, one automated pipeline</h4>
+            <p>GraphCast, Pangu-Weather, FourCastNet-v2, FuXi, FengWu, Aurora and GenCast run through a unified inference, TC tracking, verification, visualization and realtime publishing workflow.</p>
+            <ul class="figures"><li>Post-processing 80+ min → 20 min</li><li>Aurora inference −65%</li></ul>
+          </article>
+          <article class="record reveal">
+            <h4>Typhoon dataset cross-validation</h4>
+            <p>Cross-checked initial times and IBTrACS storm IDs against 2021–2025 Northwest Pacific typhoon records, cataloguing missing model × time cases for automated re-collection.</p>
+            <ul class="figures"><li>4,891 initial times</li><li>417 storm IDs</li><li>1,364 gaps identified</li></ul>
+          </article>
+          <article class="record reveal">
+            <h4>Statistical and XGBoost calibration</h4>
+            <p>Compared statistical and XGBoost-based corrections to reduce the tropical cyclone intensity bias of AI weather models over the WP and EP basins.</p>
+            <ul class="figures"><li><a href="posters/poster3.png" target="_blank" rel="noopener">KSO 2025 poster</a></li></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="record-row">
+        <h3 class="record-word reveal">Operations</h3>
+        <div class="records">
+          <article class="record reveal">
+            <h4>Three production web services</h4>
+            <p>Operating the Typhoon Research Center service (React · Spring), the KTRI institute site with independent SSL and an HTTPS API proxy, and this realtime research portal.</p>
+            <ul class="figures">
+              <li><a href="https://typhoon.kr" target="_blank" rel="noopener">typhoon.kr</a></li>
+              <li><a href="https://typhoon.or.kr" target="_blank" rel="noopener">typhoon.or.kr</a></li>
+              <li><a href="https://ish.typhoon.kr">ish.typhoon.kr</a></li>
+            </ul>
+          </article>
+          <article class="record reveal">
+            <h4>Nginx, SSL and scheduled pipelines</h4>
+            <p>Per-domain Nginx and SSL configuration with cron, PM2 and systemd schedulers. A hybrid filesystem and metadata DB backs automated collection and post-processing jobs for KMA, JTWC, RSMC, GK2A, OSTIA and HYCOM data.</p>
+            <ul class="figures"><li>10 DB tables</li><li>16 scheduled jobs</li><li>1982–2025 archive</li></ul>
+          </article>
+          <article class="record reveal">
+            <h4>Audit-driven hardening</h4>
+            <p>Periodic security audits with risk-based triage: parameterized SQL, input, file and path validation, XSS sanitization, hardened cookies and tokens, centralized CORS, and secrets kept in environment variables.</p>
+            <ul class="figures"><li>Domain isolation</li><li>No wildcard vhosts</li><li>HTTPS everywhere</li></ul>
+          </article>
+          <article class="record reveal">
+            <h4>Server monitoring</h4>
+            <p>A login-protected dashboard for server status, process health and performance metrics.</p>
+            <ul class="figures"><li><a href="monitoring/index.html">Open the dashboard</a></li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="posters" id="posters" aria-labelledby="posters-title">
+      <h2 id="posters-title" class="reveal">Posters</h2>
+      <div class="poster-grid" data-content-posters>
+        <a class="poster reveal" href="posters/poster1.png" target="_blank" rel="noopener">
+          <img src="posters/poster1.png" alt="Analysis of AI-based Global Models at WP poster" loading="lazy" width="1000" height="1414">
+          <span class="strip"><span class="strip-row"><span>AOGS 2025</span><span>Poster</span></span><span class="strip-title">Analysis of AI-based Global Models at WP</span></span>
+        </a>
+        <a class="poster reveal" href="posters/poster2.png" target="_blank" rel="noopener">
+          <img src="posters/poster2.png" alt="Assessing AI-based Models at TC track and intensity poster" loading="lazy" width="1000" height="1414">
+          <span class="strip"><span class="strip-row"><span>ECMWF Workshop 2025</span><span>Poster</span></span><span class="strip-title">Assessing AI-based Models at TC track and intensity</span></span>
+        </a>
+        <a class="poster reveal" href="posters/poster3.png" target="_blank" rel="noopener">
+          <img src="posters/poster3.png" alt="Intensity and Track Correction Comparison for WP, EP poster" loading="lazy" width="1000" height="1414">
+          <span class="strip"><span class="strip-row"><span>KSO 2025</span><span>Poster</span></span><span class="strip-title">Intensity &amp; Track Correction Comparison for WP, EP</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="directory" id="directories" aria-labelledby="directory-title">
+      <h2 id="directory-title" class="reveal">Directories</h2>
+      <div class="dir-columns">
+        <div class="dir-group reveal">
+          <h3><a href="AI-MODELS">AI models</a></h3>
+          <div class="dir-rows" data-content="aimodels">
+            <a href="AI-MODELS/Fourcastnet">NVIDIA FourCastNet</a>
+            <a href="AI-MODELS/Fourcastnet-v2">FourCastNet-v2</a>
+            <a href="AI-MODELS/Panguweather">Huawei Cloud Pangu-Weather</a>
+            <a href="AI-MODELS/Fuxi">Fudan Univ. Fuxi</a>
+            <a href="AI-MODELS/Fengwu">Shanghai Univ. Fengwu</a>
+            <a href="AI-MODELS/Graphcast">Google DeepMind GraphCast</a>
+            <a href="AI-MODELS/Gencast">Gencast</a>
+            <a href="AI-MODELS/Aurora">Microsoft Aurora</a>
+            <a href="AI-MODELS/WeatherNext2">Google DeepMind WeatherNext 2</a>
+          </div>
+          <p class="dir-note">Microsoft Aurora updates go to the Aurora folder.</p>
+        </div>
+        <div class="dir-group reveal">
+          <h3><a href="Ensemble">Ensemble</a></h3>
+          <div class="dir-rows" data-content="ensemble">
+            <a href="Ensemble/2024/BEBINCA">13_BEBINCA</a>
+            <a href="Ensemble/2024/SHANSHAN">10_SHANSHAN</a>
+          </div>
+          <p class="dir-note">Ensemble results of GenCast and the AI models.</p>
+        </div>
+        <div class="dir-group reveal">
+          <h3><a href="Web">Tools</a></h3>
+          <div class="dir-rows" data-content="tools">
+            <a href="Web/Front">Front</a>
+            <a href="Web/Back">Back</a>
+            <a href="Web/Analysis">Analysis</a>
+            <a href="Web/Tools">Tools</a>
+            <a href="Web/Docs">Docs</a>
+            <a href="Web/Theory">Theory</a>
+          </div>
+          <p class="dir-note">AI model start and end time verification lives in Analysis.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="poster-viewer" aria-label="Poster">
+    <img src="" alt="">
+    <div class="viewer-bar">
+      <a href="" target="_blank" rel="noopener" data-viewer-open>Open full size</a>
+      <button type="button" data-viewer-close>Close</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer" id="contact" aria-label="Contact">
+    <span>Seohyeon IM · Korea Typhoon Research Institute</span>
+    <span class="footer-nav">
+      <a href="mailto:ish@typhoon.kr">ish@typhoon.kr</a>
+      <a href="https://github.com/dlatjgus0612" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://imsh0206.tistory.com/" target="_blank" rel="noopener">Blog</a>
+      <a href="monitoring/index.html">Monitoring</a>
+    </span>
+    <span class="footer-end">2026</span>
+  </footer>
+
+  <script src="AI-MODELS/css/realtime-home.js?v=20261105-5"></script>
+  <script src="assets/js/content-home.js?v=20261105-5"></script>
+  <script src="assets/js/motion-home.js?v=20261105-5"></script>
+</body>
+</html>

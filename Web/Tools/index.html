@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools - 임서현 연구원</title>
+    <link rel="stylesheet" href="../../css/site-shell.css?v=20261105-3">
+    <script src="../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #edf0ff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #a8b8d0; text-decoration: none; transition: color 0.3s; }
+        .back-link:hover { color: #8fa2ff; }
+        .page-header { padding: 20px 0 6px; }
+        .page-header .kicker { margin: 0 0 8px; color: #8fa2ff; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.05em; text-transform: uppercase; }
+        .page-header h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+        .page-header p { margin: 10px 0 0; color: #8a93c4; }
+        .card-grid { display: grid; gap: 16px; margin-top: 26px; }
+        .card { padding: 20px; border: 1px solid #252d5c; border-radius: 10px; background: rgba(19, 24, 54, 0.8); }
+        .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+        .card p { margin: 0; color: #8a93c4; font-size: 0.95rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .chips span { padding: 4px 10px; border: 1px solid rgba(102, 126, 234, 0.4); border-radius: 999px; background: rgba(102, 126, 234, 0.12); color: #8fa2ff; font-size: 0.8rem; font-weight: 700; }
+    </style>
+    <link rel="stylesheet" href="../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../../" class="back-link">← 돌아가기</a>
+        <div class="page-header">
+            <p class="kicker">Web · Tools</p>
+            <h1>Research Tooling</h1>
+            <p>The tools that run the AI-model → tracking → verification → visualization pipeline.</p>
+        </div>
+
+        <div class="card-grid">
+            <article class="card">
+                <h3>Vortex tracking automation</h3>
+                <p>The GFDL Vortex Tracker is wrapped in shell tooling that looks up storms from
+                    vitals records by name, runs whole periods automatically or with explicit
+                    start/end times, and feeds a Python plotter that compares multi-model tracks,
+                    central pressure (MSLP), and maximum wind speed (MWS) against observations.</p>
+                <div class="chips">
+                    <span>GFDL Vortex Tracker</span>
+                    <span>Bash automation</span>
+                    <span>Python plotting</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Initial-condition preparation</h3>
+                <p>A merge tool combines surface and pressure-level fields retrieved from
+                    ECMWF MARS or CDS into a single per-model input file for each initial time,
+                    so seven different AI models share one data-preparation path.</p>
+                <div class="chips">
+                    <span>MARS / CDS</span>
+                    <span>GRIB</span>
+                    <span>7 AI models</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>GRIB / NetCDF processing</h3>
+                <p>eCCodes-based readers skip unused GRIB messages and downcast to float32,
+                    halving memory use. A slim postprocessor keeps only the 49 channels the
+                    tracker needs, cutting output files by ~41% before optional lossless
+                    compression.</p>
+                <div class="chips">
+                    <span>eCCodes</span>
+                    <span>NetCDF · zlib</span>
+                    <span>float32</span>
+                    <span>49-channel slim</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Parallel filtering &amp; QC</h3>
+                <p>Track filtering fans out with Python multiprocessing on 64-core servers
+                    (~56 workers, leaving headroom for the system). QC scripts cross-check
+                    initial-time coverage and storm identifiers against KMA FCT lists and
+                    IBTrACS, producing re-collection lists automatically.</p>
+                <div class="chips">
+                    <span>multiprocessing</span>
+                    <span>IBTrACS QC</span>
+                    <span>Auto re-collection lists</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Environments &amp; remote work</h3>
+                <p>Python environments are managed with uv (fast, named venvs) alongside conda
+                    for model runtimes. GPU and storage servers are bridged with sshfs mounts,
+                    and heavy post-processing stays on the GPU server so only MB-scale results
+                    cross the network.</p>
+                <div class="chips">
+                    <span>uv</span>
+                    <span>conda</span>
+                    <span>sshfs</span>
+                    <span>GPU-local post-processing</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</body>
+</html>

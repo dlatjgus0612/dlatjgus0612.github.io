@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-06-23T08:34:53.135Z",
+  "schemaVersion": 1,
+  "contact": {
+    "github": "https://github.com/dlatjgus0612",
+    "email": "ish@typhoon.kr"
+  },
+  "posters": [
+    {
+      "file": "posters/poster1.png",
+      "order": 1,
+      "venue": "AOGS 2025",
+      "title": "Analysis of AI-based Global Models at WP",
+      "description": "Performance Analysis of AI-based Global Models in Tropical Cyclone Forecasting"
+    },
+    {
+      "file": "posters/poster2.png",
+      "order": 2,
+      "venue": "ECMWF Workshop 2025",
+      "title": "Assessing AI-based Models at TC track and intensity",
+      "description": "Assessing AI-based Global Weather Models for North Pacific Tropical Cyclone Track and Intensity Forecasts"
+    },
+    {
+      "file": "posters/poster3.png",
+      "order": 3,
+      "venue": "KSO 2025",
+      "title": "Intensity & Track Correction Comparison for WP, EP",
+      "description": "Intensity calibration of WP, EP using various methods. In particular, focus on XGBoost correction."
+    },
+    {
+      "file": "posters/poster4.png",
+      "order": 4,
+      "venue": "KMS · KSO 2026",
+      "title": "Bred Vector 초기 섭동 기반 AI 기상모델의 열대저기압 경로 앙상블 예측",
+      "description": "Bred Vector(BV) 기반 초기 섭동을 AI 기상모델(FourCastNet·GraphCast·GenCast)에 적용해 열대저기압 경로 앙상블을 생성·비교한 연구. 한국기상학회 봄학술대회·해양학회 춘계학술대회 발표."
+    }
+  ],
+  "research": {
+    "aimodels": [
+      {
+        "label": "NVIDIA FourCastNet",
+        "href": "AI-MODELS/Fourcastnet"
+      },
+      {
+        "label": "FourCastNet-v2",
+        "href": "AI-MODELS/Fourcastnet-v2"
+      },
+      {
+        "label": "Huawei Cloud Pangu-Weather",
+        "href": "AI-MODELS/Panguweather"
+      },
+      {
+        "label": "Fudan Univ. Fuxi",
+        "href": "AI-MODELS/Fuxi"
+      },
+      {
+        "label": "Shanghai Univ. Fengwu",
+        "href": "AI-MODELS/Fengwu"
+      },
+      {
+        "label": "Google DeepMind GraphCast",
+        "href": "AI-MODELS/Graphcast"
+      },
+      {
+        "label": "Gencast",
+        "href": "AI-MODELS/Gencast"
+      },
+      {
+        "label": "Microsoft Aurora",
+        "href": "AI-MODELS/Aurora"
+      },
+      {
+        "label": "Google DeepMind WeatherNext 2",
+        "href": "AI-MODELS/WeatherNext2"
+      }
+    ],
+    "ensemble": [
+      {
+        "year": "2020",
+        "items": [
+          {
+            "name": "09_MAYSAK",
+            "href": "Ensemble/2020/MAYSAK"
+          },
+          {
+            "name": "10_HAISHEN",
+            "href": "Ensemble/2020/HAISHEN"
+          }
+        ]
+      },
+      {
+        "year": "2022",
+        "items": [
+          {
+            "name": "11_HINNAMNOR",
+            "href": "Ensemble/2022/HINNAMNOR"
+          }
+        ]
+      },
+      {
+        "year": "2023",
+        "items": [
+          {
+            "name": "06_KHANUN",
+            "href": "Ensemble/2023/KHANUN"
+          }
+        ]
+      },
+      {
+        "year": "2024",
+        "items": [
+          {
+            "name": "10_SHANSHAN",
+            "href": "Ensemble/2024/SHANSHAN"
+          },
+          {
+            "name": "13_BEBINCA",
+            "href": "Ensemble/2024/BEBINCA"
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "group": "Web",
+        "items": [
+          {
+            "label": "Front",
+            "href": "Web/Front"
+          },
+          {
+            "label": "Back",
+            "href": "Web/Back"
+          }
+        ]
+      },
+      {
+        "group": "ETC",
+        "items": [
+          {
+            "label": "Analysis",
+            "href": "Web/Analysis"
+          },
+          {
+            "label": "Tools",
+            "href": "Web/Tools"
+          },
+          {
+            "label": "Docs",
+            "href": "Web/Docs"
+          },
+          {
+            "label": "Theory",
+            "href": "Web/Theory"
+          }
+        ]
+      }
+    ]
+  }
+}

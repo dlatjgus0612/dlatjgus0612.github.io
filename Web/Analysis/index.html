@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web - 임서현 연구원</title>
+    <link rel="stylesheet" href="../../css/site-shell.css?v=20261105-3">
+    <script src="../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 0%, #a8b8d0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: #a8b8d0;
+            margin-top: 10px;
+        }
+        .file-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: relative;
+            min-height: 24px;
+            box-sizing: border-box;
+        }
+        .file-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-item.folder::before {
+            content: "📁";
+            margin-right: 10px;
+        }
+        .file-item.file::before {
+            content: "📄";
+            margin-right: 10px;
+        }
+        .file-item.image::before {
+            content: "🖼️";
+            margin-right: 10px;
+        }
+        .file-item.text::before {
+            content: "📝";
+            margin-right: 10px;
+        }
+        .file-name {
+            color: #fff;
+            text-decoration: none;
+            flex-grow: 1;
+            word-break: break-all;
+            word-wrap: break-word;
+            position: relative;
+            z-index: 1;
+            min-width: 500px;
+            display: inline-block;
+        }
+        .file-name a {
+            word-break: break-all;
+            word-wrap: break-word;
+            display: inline-block;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #a8b8d0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: #8fa2ff;
+        }
+        .image-preview {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 40px;
+            overflow: auto;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 90vh;
+            margin: 0 auto;
+            display: block;
+        }
+        .image-preview .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .image-preview .image-title {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .breadcrumb {
+            margin-bottom: 20px;
+            color: #a8b8d0;
+        }
+        .breadcrumb a {
+            color: #8fa2ff;
+            text-decoration: none;
+        }
+        .breadcrumb span {
+            margin: 0 10px;
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .file-list-container {
+            flex: 1;
+            min-width: 0;
+        }
+        .preview-container {
+            width: 300px;
+            position: fixed;
+            top: 100px;
+            right: 50px;
+            height: auto;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            pointer-events: none; /* Allow clicks to pass through */
+            transition: opacity 0.2s;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        .preview-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .preview-title {
+            color: #8fa2ff;
+            font-size: 0.9em;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+        .text-preview {
+            color: #a8b8d0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        /* 폴더 확장 스타일 */
+        .folder-content {
+            margin-left: 20px;
+            display: none;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        .folder-expanded .folder-content {
+            display: block;
+        }
+        .folder-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+        .folder-toggle::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 5px;
+            transition: transform 0.2s;
+        }
+        .folder-expanded .folder-toggle::before {
+            transform: rotate(90deg);
+        }
+        
+        /* 이미지 그리드 스타일 */
+        .tracks-slider {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+            margin-bottom: 30px;
+            overflow: hidden; /* Prevent content overflow */
+        }
+        .tracks-slider h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8fa2ff;
+        }
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+        .track-item {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: auto !important; /* Override any inline styles */
+            min-height: auto !important; /* Remove minimum height constraint */
+            justify-content: flex-start;
+        }
+        .track-item img {
+            width: 100%;
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .track-caption {
+            margin-top: 10px;
+            text-align: center;
+            color: #a8b8d0;
+            font-size: 0.9em;
+            padding: 0 5px;
+            width: 100%;
+        }
+        
+        /* 반응형 레이아웃을 위한 미디어 쿼리 */
+        @media (max-width: 900px) {
+            .tracks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .tracks-grid {
+                grid-template-columns: 1fr;
+            }
+            .track-item img {
+                max-height: 250px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../../" class="back-link">← 돌아가기</a>
+        <div class="header">
+            <h1>Validation of Typhoon period</h1>
+            <p>for select the WP 2024 TCs period</p>
+        </div>
+        <div class="breadcrumb" id="breadcrumb">
+            <a href="../../" onclick="event.preventDefault(); window.location.href='../../'">Web</a>
+            <span>/</span>
+            <a href="../" onclick="event.preventDefault(); window.location.href='../'">Analysis</a>
+            <span>/</span>
+            <a href="#" onclick="event.preventDefault();">Validation of Typhoon period</a>
+        </div>
+        <div class="content-wrapper">
+            <div class="file-list-container">
+                <!-- 태풍 비교 이미지 섹션 추가 -->
+                <div class="comparison-section" style="margin-bottom: 40px;">
+                    <h2 style="color: #8fa2ff; margin-bottom: 15px;">Start-end time validation for well-inference</h2>
+                    <p>Need for start-end time analysis for data download and inference of AI model. Visual comparison of three types of information: IBTrACS, TS/TD interval, and selected time. </p>
+                    
+                    <!-- Toggle 12h Storm Comparisons -->
+                    <details id="storm-comparison" open>
+                        <summary style="cursor:pointer; font-weight:bold; color:#8fa2ff; margin-bottom:15px;">12h Storm Comparisons</summary>
+                        
+                    <!-- 태풍 1, 2-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">01 EWINIAR endtime -12h, 02 MALIKSI endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_01_EWINIAR_12.png" alt="EWINIAR 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_02_MALIKSI_12.png" alt="MALIKSI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 3, 4-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">03 GAEMI endtime -12h, 04 PRAPIROON endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_03_GAEMI_12.png" alt="GAEMI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_04_PRAPIROON_12.png" alt="PRAPIROON 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 5, 6-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">05 MARIA endtime -12h, 06 SON-TINH endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_05_MARIA_12.png" alt="MARIA 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_06_SON-TINH_12.png" alt="SON-TINH 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 7, 8-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">07 AMPIL endtime -12h, 08 WUKONG endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_07_AMPIL_12.png" alt="AMPIL 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_08_WUKONG_12.png" alt="WUKONG 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 9, 10-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">09 JONGDARI endtime -12h, 10 SHANSHAN endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_09_JONGDARI_12.png" alt="JONGDARI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_10_SHANSHAN_12.png" alt="SHANSHAN 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 11, 12-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">11 YAGI endtime -12h, 12 LEEPI endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_11_YAGI_12.png" alt="YAGI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_12_LEEPI_12.png" alt="LEEPI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 13, 14-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">13 BEBINCA endtime -12h, 14 PULASAN endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_13_BEBINCA_12.png" alt="BEBINCA 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_14_PULASAN_12.png" alt="PULASAN 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 15, 16-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">15 SOULIK endtime -12h, 16 CIMARON endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_15_SOULIK_12.png" alt="SOULIK 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_16_CIMARON_12.png" alt="CIMARON 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 17, 18-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">17 JEBI endtime -12h, 18 KRATHON endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_17_JEBI_12.png" alt="JEBI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_18_KRATHON_12.png" alt="KRATHON 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 19, 20-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">19 BARIJAT endtime -12h, 20 TRAMI endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_19_BARIJAT_12.png" alt="BARIJAT 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_20_TRAMI_12.png" alt="TRAMI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 21, 22-->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">21 KONG-REY endtime -12h, 22 YINXING endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_21_KONG-REY_12.png" alt="KONG-REY 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_22_YINXING_12.png" alt="YINXING 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 23, 24 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">23 MAN-YI endtime -12h, 24 TORAJI endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_23_MAN-YI_12.png" alt="MAN-YI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_24_TORAJI_12.png" alt="TORAJI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 25, 26 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">25 USAGI endtime -12h, 26 PABUK endtime -12h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_25_USAGI_12.png" alt="USAGI 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_12/2024_WP_26_PABUK_12.png" alt="PABUK 12h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                </details>
+  
+
+                    <!-- Toggle 12h vs 24h Storm Comparisons -->
+                    <details id="storm-comparison" >
+                        <summary style="cursor:pointer; font-weight:bold; color:#8fa2ff; margin-bottom:15px;">12h vs 24h Storm Comparisons</summary>
+                      <!-- 태풍 1,2 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 01 EWINIAR, 02 MALIKSI</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_01_EWINIAR_1224.png" alt="EWINIAR 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_02_MALIKSI_1224.png" alt="MALIKSI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 3, 4 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 03 GAEMI, 04 PRAPIROON</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_03_GAEMI_1224.png" alt="GAEMI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_04_PRAPIROON_1224.png" alt="PRAPIROON 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 5, 6 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 05 MARIA, 06 SON-TINH</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_05_MARIA_1224.png" alt="MARIA 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_06_SON-TINH_1224.png" alt="SON-TINH 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 7, 8 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 07 AMPIL, 08 WUKONG</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_07_AMPIL_1224.png" alt="AMPIL 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_08_WUKONG_1224.png" alt="WUKONG 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 9, 10 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 09 JONGDARI, 10 SHANSHAN</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_09_JONGDARI_1224.png" alt="JONGDARI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_10_SHANSHAN_1224.png" alt="SHANSHAN 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 11, 12 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 11 YAGI, 12 LEEPI</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_11_YAGI_1224.png" alt="YAGI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_12_LEEPI_1224.png" alt="LEEPI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 13, 14 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 13 BEBINCA, 14 PULASAN</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_13_BEBINCA_1224.png" alt="BEBINCA 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_14_PULASAN_1224.png" alt="PULASAN 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 15, 16 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 15 SOULIK, 16 CIMARON</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_15_SOULIK_1224.png" alt="SOULIK 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_16_CIMARON_1224.png" alt="CIMARON 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 17, 18 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 17 JEBI, 18 KRATHON</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_17_JEBI_1224.png" alt="JEBI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_18_KRATHON_1224.png" alt="KRATHON 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 19, 20 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 19 BARIJAT, 20 TRAMI</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_19_BARIJAT_1224.png" alt="BARIJAT 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_20_TRAMI_1224.png" alt="TRAMI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 21, 22 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 21 KONG-REY, 22 YINXING</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_21_KONG-REY_1224.png" alt="KONG-REY 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_22_YINXING_1224.png" alt="YINXING 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 23, 24 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 23 MAN-YI, 24 TORAJI</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_23_MAN-YI_1224.png" alt="MAN-YI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_24_TORAJI_1224.png" alt="TORAJI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      <!-- 태풍 25, 26 -->
+                      <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 25 USAGI, 26 PABUK</h3>
+                      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_25_USAGI_1224.png" alt="USAGI 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                          <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                              <img src="validate_1224/2024_WP_26_PABUK_1224.png" alt="PABUK 12h, 24h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                          </div>
+                      </div>
+                      
+                  
+                  </details>
+                    
+                    
+                    <!-- Toggle 30h vs 72h Storm Comparisons -->
+                    <details id="storm-comparison" >
+                      <summary style="cursor:pointer; font-weight:bold; color:#8fa2ff; margin-bottom:15px;">30h vs 72h Storm Comparisons</summary>
+                    <!-- 태풍 1 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 01 EWINIAR endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_01_EWINIAR_30.png" alt="EWINIAR 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_01_EWINIAR_72.png" alt="EWINIAR 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 태풍 2 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 02 MALIKSI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_02_MALIKSI_30.png" alt="MALIKSI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_02_MALIKSI_72.png" alt="MALIKSI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 3 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 03 GAEMI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_03_GAEMI_30.png" alt="GAEMI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_03_GAEMI_72.png" alt="GAEMI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 4 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 04 PRAPIROON endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_04_PRAPIROON_30.png" alt="PRAPIROON 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_04_PRAPIROON_72.png" alt="PRAPIROON 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 5 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 05 MARIA endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_05_MARIA_30.png" alt="MARIA 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_05_MARIA_72.png" alt="MARIA 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 6 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 06 SON-TINH endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_06_SON-TINH_30.png" alt="SON-TINH 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_06_SON-TINH_72.png" alt="SON-TINH 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 7 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 07 AMPIL endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_07_AMPIL_30.png" alt="AMPIL 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_07_AMPIL_72.png" alt="AMPIL 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 8 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 08 WUKONG endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_08_WUKONG_30.png" alt="WUKONG 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_08_WUKONG_72.png" alt="WUKONG 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 9 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 09 JONGDARI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_09_JONGDARI_30.png" alt="JONGDARI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_09_JONGDARI_72.png" alt="JONGDARI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 10 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 10 SHANSHAN endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_10_SHANSHAN_30.png" alt="SHANSHAN 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_10_SHANSHAN_72.png" alt="SHANSHAN 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 11 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 11 YAGI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_11_YAGI_30.png" alt="YAGI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_11_YAGI_72.png" alt="YAGI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 12 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 12 LEEPI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_12_LEEPI_30.png" alt="LEEPI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_12_LEEPI_72.png" alt="LEEPI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 13 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 13 BEBINCA endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_13_BEBINCA_30.png" alt="BEBINCA 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_13_BEBINCA_72.png" alt="BEBINCA 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 14 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 14 PULASAN endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_14_PULASAN_30.png" alt="PULASAN 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_14_PULASAN_72.png" alt="PULASAN 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 15 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 15 SOULIK endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_15_SOULIK_30.png" alt="SOULIK 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_15_SOULIK_72.png" alt="SOULIK 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 16 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 16 CIMARON endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_16_CIMARON_30.png" alt="CIMARON 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_16_CIMARON_72.png" alt="CIMARON 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 17 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 17 JEBI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_17_JEBI_30.png" alt="JEBI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_17_JEBI_72.png" alt="JEBI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 18 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 18 KRATHON endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_18_KRATHON_30.png" alt="KRATHON 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_18_KRATHON_72.png" alt="KRATHON 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 19 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 19 BARIJAT endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_19_BARIJAT_30.png" alt="BARIJAT 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_19_BARIJAT_72.png" alt="BARIJAT 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 20 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 20 TRAMI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_20_TRAMI_30.png" alt="TRAMI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_20_TRAMI_72.png" alt="TRAMI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 21 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 21 KONG-REY endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_21_KONG-REY_30.png" alt="KONG-REY 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_21_KONG-REY_72.png" alt="KONG-REY 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 22 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 22 YINXING endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_22_YINXING_30.png" alt="YINXING 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_22_YINXING_72.png" alt="YINXING 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 23 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 23 MAN-YI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_23_MAN-YI_30.png" alt="MAN-YI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_23_MAN-YI_72.png" alt="MAN-YI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 24 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 24 TORAJI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_24_TORAJI_30.png" alt="TORAJI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_24_TORAJI_72.png" alt="TORAJI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 25 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 25 USAGI endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_25_USAGI_30.png" alt="USAGI 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_25_USAGI_72.png" alt="USAGI 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <!-- 태풍 26 -->
+                    <h3 style="color: #a8b8d0; margin-bottom: 15px;">WP 26 PABUK endtime -30h VS endtime -72h</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_26_PABUK_30.png" alt="PABUK 30h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; flex: 1; min-width: 300px;">
+                            <img src="validate_startend/2024_WP_26_PABUK_72.png" alt="PABUK 72h" style="max-width: 100%; height: auto; border-radius: 8px;">
+                        </div>
+                    </div>
+                
+                </details>
+                
+                <h3 style="color: #8fa2ff; margin-top: 40px; margin-bottom: 15px;">Result Folder</h3>
+                <div class="file-list" id="fileList">
+
+                    <div class="file-item folder">
+                        <span class="file-name folder-toggle">validate_12</span>
+                        <div class="folder-content">
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_01_EWINIAR_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_01_EWINIAR_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_01_EWINIAR_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_02_MALIKSI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_02_MALIKSI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_02_MALIKSI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_03_GAEMI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_03_GAEMI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_03_GAEMI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_04_PRAPIROON_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_04_PRAPIROON_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_04_PRAPIROON_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_05_MARIA_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_05_MARIA_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_05_MARIA_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_06_SON-TINH_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_06_SON-TINH_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_06_SON-TINH_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_07_AMPIL_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_07_AMPIL_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_07_AMPIL_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_08_WUKONG_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_08_WUKONG_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_08_WUKONG_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_09_JONGDARI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_09_JONGDARI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_09_JONGDARI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_10_SHANSHAN_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_10_SHANSHAN_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_10_SHANSHAN_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_11_YAGI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_11_YAGI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_11_YAGI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_12_LEEPI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_12_LEEPI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_12_LEEPI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_13_BEBINCA_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_13_BEBINCA_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_13_BEBINCA_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_14_PULASAN_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_14_PULASAN_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_14_PULASAN_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_15_SOULIK_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_15_SOULIK_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_15_SOULIK_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_16_CIMARON_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_16_CIMARON_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_16_CIMARON_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_17_JEBI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_17_JEBI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_17_JEBI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_18_KRATHON_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_18_KRATHON_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_18_KRATHON_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_19_BARIJAT_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_19_BARIJAT_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_19_BARIJAT_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_20_TRAMI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_20_TRAMI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_20_TRAMI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_21_KONG-REY_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_21_KONG-REY_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_21_KONG-REY_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_22_YINXING_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_22_YINXING_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_22_YINXING_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_23_MAN-YI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_23_MAN-YI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_23_MAN-YI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_24_TORAJI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_24_TORAJI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_24_TORAJI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_25_USAGI_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_25_USAGI_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_25_USAGI_12.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_12/2024_WP_26_PABUK_12.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_12/2024_WP_26_PABUK_12.png','image')" onmouseleave="hideSidePreview()">2024_WP_26_PABUK_12.png</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="file-item folder">
+                        <span class="file-name folder-toggle">validate_1224</span>
+                        <div class="folder-content">
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_01_EWINIAR_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_01_EWINIAR_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_01_EWINIAR_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_02_MALIKSI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_02_MALIKSI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_02_MALIKSI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_03_GAEMI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_03_GAEMI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_03_GAEMI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_04_PRAPIROON_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_04_PRAPIROON_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_04_PRAPIROON_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_05_MARIA_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_05_MARIA_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_05_MARIA_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_06_SON-TINH_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_06_SON-TINH_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_06_SON-TINH_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_07_AMPIL_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_07_AMPIL_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_07_AMPIL_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_08_WUKONG_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_08_WUKONG_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_08_WUKONG_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_09_JONGDARI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_09_JONGDARI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_09_JONGDARI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_10_SHANSHAN_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_10_SHANSHAN_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_10_SHANSHAN_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_11_YAGI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_11_YAGI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_11_YAGI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_12_LEEPI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_12_LEEPI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_12_LEEPI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_13_BEBINCA_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_13_BEBINCA_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_13_BEBINCA_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_14_PULASAN_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_14_PULASAN_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_14_PULASAN_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_15_SOULIK_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_15_SOULIK_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_15_SOULIK_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_16_CIMARON_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_16_CIMARON_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_16_CIMARON_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_17_JEBI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_17_JEBI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_17_JEBI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_18_KRATHON_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_18_KRATHON_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_18_KRATHON_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_19_BARIJAT_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_19_BARIJAT_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_19_BARIJAT_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_20_TRAMI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_20_TRAMI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_20_TRAMI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_21_KONG-REY_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_21_KONG-REY_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_21_KONG-REY_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_22_YINXING_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_22_YINXING_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_22_YINXING_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_23_MAN-YI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_23_MAN-YI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_23_MAN-YI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_24_TORAJI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_24_TORAJI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_24_TORAJI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_25_USAGI_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_25_USAGI_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_25_USAGI_1224.png</a>
+                                </span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;">
+                                    <a href="validate_1224/2024_WP_26_PABUK_1224.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_1224/2024_WP_26_PABUK_1224.png','image')" onmouseleave="hideSidePreview()">2024_WP_26_PABUK_1224.png</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="file-item folder">
+                        <span class="file-name folder-toggle">validate_startend</span>
+                        <div class="folder-content">
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_01_EWINIAR_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_01_EWINIAR_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_01_EWINIAR_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_01_EWINIAR_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_01_EWINIAR_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_01_EWINIAR_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_02_MALIKSI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_02_MALIKSI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_02_MALIKSI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_02_MALIKSI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_02_MALIKSI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_02_MALIKSI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_03_GAEMI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_03_GAEMI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_03_GAEMI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_03_GAEMI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_03_GAEMI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_03_GAEMI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_04_PRAPIROON_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_04_PRAPIROON_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_04_PRAPIROON_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_04_PRAPIROON_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_04_PRAPIROON_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_04_PRAPIROON_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_05_MARIA_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_05_MARIA_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_05_MARIA_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_05_MARIA_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_05_MARIA_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_05_MARIA_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_06_SON-TINH_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_06_SON-TINH_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_06_SON-TINH_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_06_SON-TINH_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_06_SON-TINH_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_06_SON-TINH_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_07_AMPIL_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_07_AMPIL_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_07_AMPIL_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_07_AMPIL_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_07_AMPIL_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_07_AMPIL_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_08_WUKONG_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_08_WUKONG_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_08_WUKONG_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_08_WUKONG_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_08_WUKONG_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_08_WUKONG_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_09_JONGDARI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_09_JONGDARI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_09_JONGDARI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_09_JONGDARI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_09_JONGDARI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_09_JONGDARI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_10_SHANSHAN_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_10_SHANSHAN_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_10_SHANSHAN_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_10_SHANSHAN_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_10_SHANSHAN_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_10_SHANSHAN_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_11_YAGI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_11_YAGI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_11_YAGI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_11_YAGI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_11_YAGI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_11_YAGI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_12_LEEPI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_12_LEEPI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_12_LEEPI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_12_LEEPI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_12_LEEPI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_12_LEEPI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_13_BEBINCA_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_13_BEBINCA_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_13_BEBINCA_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_13_BEBINCA_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_13_BEBINCA_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_13_BEBINCA_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_14_PULASAN_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_14_PULASAN_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_14_PULASAN_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_14_PULASAN_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_14_PULASAN_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_14_PULASAN_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_15_SOULIK_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_15_SOULIK_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_15_SOULIK_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_15_SOULIK_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_15_SOULIK_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_15_SOULIK_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_16_CIMARON_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_16_CIMARON_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_16_CIMARON_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_16_CIMARON_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_16_CIMARON_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_16_CIMARON_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_17_JEBI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_17_JEBI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_17_JEBI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_17_JEBI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_17_JEBI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_17_JEBI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_18_KRATHON_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_18_KRATHON_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_18_KRATHON_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_18_KRATHON_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_18_KRATHON_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_18_KRATHON_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_19_BARIJAT_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_19_BARIJAT_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_19_BARIJAT_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_19_BARIJAT_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_19_BARIJAT_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_19_BARIJAT_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_20_TRAMI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_20_TRAMI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_20_TRAMI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_20_TRAMI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_20_TRAMI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_20_TRAMI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_21_KONG-REY_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_21_KONG-REY_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_21_KONG-REY_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_21_KONG-REY_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_21_KONG-REY_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_21_KONG-REY_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_22_YINXING_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_22_YINXING_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_22_YINXING_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_22_YINXING_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_22_YINXING_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_22_YINXING_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_23_MAN-YI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_23_MAN-YI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_23_MAN-YI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_23_MAN-YI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_23_MAN-YI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_23_MAN-YI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_24_TORAJI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_24_TORAJI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_24_TORAJI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_24_TORAJI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_24_TORAJI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_24_TORAJI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_25_USAGI_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_25_USAGI_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_25_USAGI_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_25_USAGI_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_25_USAGI_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_25_USAGI_72.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_26_PABUK_30.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_26_PABUK_30.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_26_PABUK_30.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name" style="min-width: 500px; display: inline-block;"><a href="validate_startend/2024_WP_26_PABUK_72.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('validate_startend/2024_WP_26_PABUK_72.png', 'image')" onmouseleave="hideSidePreview()">2024_WP_26_PABUK_72.png</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-container" id="previewContainer">
+                <img id="previewImage" src="" alt="Preview">
+                <div class="preview-title" id="previewTitle"></div>
+                <div class="text-preview" id="textPreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 폴더 토글 기능
+            const folderToggles = document.querySelectorAll('.folder-toggle');
+            folderToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const folderItem = this.closest('.file-item');
+                    folderItem.classList.toggle('folder-expanded');
+                });
+            });
+        });
+        
+        // 사이드 프리뷰 표시 함수
+        function showSidePreview(path, type) {
+            const previewContainer = document.getElementById('previewContainer');
+            const previewImage = document.getElementById('previewImage');
+            const previewTitle = document.getElementById('previewTitle');
+            const textPreview = document.getElementById('textPreview');
+            
+            // 마우스 위치에 따라 프리뷰 위치 조정
+            const updatePreviewPosition = function(e) {
+                // 화면 오른쪽에 고정
+                previewContainer.style.top = Math.max(50, e.clientY - 100) + 'px';
+            };
+            
+            // 마우스 이동 이벤트 리스너 추가
+            document.addEventListener('mousemove', updatePreviewPosition);
+            
+            // hideSidePreview 함수에서 이벤트 리스너 제거하도록 수정
+            window.currentMouseMoveListener = updatePreviewPosition;
+            
+            previewContainer.style.display = 'block';
+            previewContainer.style.opacity = '1';
+            previewTitle.textContent = path.split('/').pop();
+            
+            if (type === 'image') {
+                previewImage.src = path;
+                previewImage.style.display = 'block';
+                textPreview.style.display = 'none';
+            } else if (type === 'text') {
+                previewImage.style.display = 'none';
+                textPreview.style.display = 'block';
+                
+                fetch(path)
+                    .then(response => response.text())
+                    .then(text => {
+                        textPreview.textContent = text.substring(0, 500) + (text.length > 500 ? '...' : '');
+                    })
+                    .catch(error => {
+                        textPreview.textContent = '텍스트를 불러올 수 없습니다.';
+                    });
+            }
+        }
+        
+        // 사이드 프리뷰 숨기기 함수
+        function hideSidePreview() {
+            const previewContainer = document.getElementById('previewContainer');
+            previewContainer.style.opacity = '0';
+            
+            // 마우스 이동 이벤트 리스너 제거
+            if (window.currentMouseMoveListener) {
+                document.removeEventListener('mousemove', window.currentMouseMoveListener);
+                window.currentMouseMoveListener = null;
+            }
+            
+            setTimeout(() => {
+                previewContainer.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</body>
+</html>

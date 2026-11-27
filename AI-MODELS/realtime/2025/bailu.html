@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI realtime tropical cyclone forecast detail page.">
+  <title>AI realtime forecast detail</title>
+  <link rel="stylesheet" href="../../css/typhoon.css?v=20261105-3">
+  <script src="../../css/typhoon-loader.js?v=20261105-3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <main id="content" class="detail-page">
+    <p id="pageStatus" class="page-status" hidden></p>
+
+    <header class="storm-header" aria-labelledby="typhoonTitle">
+      <div class="storm-summary">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../#ai-prediction">AI Prediction</a>
+          <span aria-hidden="true">/</span>
+          <span id="stormSeason">Realtime forecast</span>
+        </nav>
+        <h1 id="typhoonTitle">태풍 자료 로딩 중</h1>
+        <dl class="storm-facts">
+          <div><dt>First run</dt><dd id="firstRun">-</dd></div>
+          <div><dt>Latest run</dt><dd id="latestRun">-</dd></div>
+          <div><dt>Runs</dt><dd id="totalRuns">0</dd></div>
+          <div><dt>Images</dt><dd id="totalFiles">0</dd></div>
+        </dl>
+        <p class="storm-links">
+          <a href="#runs">Forecast runs</a>
+          <a href="#results-folder">Result files</a>
+          <span id="generatedInfo"></span>
+        </p>
+      </div>
+
+      <figure class="storm-preview">
+        <img id="latestPreview" alt="First forecast run track preview">
+        <figcaption id="previewCaption">First run</figcaption>
+      </figure>
+    </header>
+
+    <section class="archive" aria-labelledby="archiveTitle">
+      <div class="section-bar">
+        <h2 id="archiveTitle">Storms</h2>
+        <div class="section-actions">
+          <a href="../../../#ai-prediction">All seasons</a>
+          <button id="refreshButton" type="button" class="text-button">Refresh</button>
+        </div>
+      </div>
+      <div id="archiveNav" class="archive-nav"></div>
+    </section>
+
+    <section id="runs" class="runs" aria-labelledby="runsTitle">
+      <div class="section-bar">
+        <h2 id="runsTitle">Forecast runs</h2>
+        <span class="section-note">Newest first · UTC</span>
+      </div>
+      <div class="run-columns" aria-hidden="true">
+        <span></span><span>TRACK</span><span>MSLP</span><span>MWS</span><span>TRACK Time</span>
+      </div>
+      <div id="dateSections" class="date-stack"></div>
+    </section>
+
+    <section class="results-layout" id="results-folder" aria-labelledby="resultsTitle">
+      <div class="file-list-container">
+        <div class="file-list-header">
+          <h2 id="resultsTitle">Result folder</h2>
+          <button class="compare-mode-toggle" id="compareToggle" type="button">Compare</button>
+        </div>
+        <div class="file-list" id="fileTree"></div>
+      </div>
+
+      <div class="preview-container" id="previewContainer">
+        <div class="preview-toolbar">
+          <strong>Preview</strong>
+          <span id="previewTitle">Select a file</span>
+        </div>
+        <img id="previewImage" src="" alt="Selected realtime result preview">
+        <div class="compare-container" id="comparePanel">
+          <img id="compareImage" class="compare-image" src="" alt="Compare realtime result preview">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Researcher Seohyeon IM</span>
+    <span>Korea Typhoon Research Institute (KTRI)</span>
+    <span class="footer-links">
+      <a href="https://github.com/dlatjgus0612" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ish@typhoon.kr">ish@typhoon.kr</a>
+      <a href="https://imsh0206.tistory.com/" target="_blank" rel="noopener">Blog</a>
+    </span>
+  </footer>
+
+  <div id="imageOverlay" class="image-overlay" aria-hidden="true">
+    <button id="closeOverlay" type="button" aria-label="Close image preview">x</button>
+    <img id="overlayImg" src="" alt="Expanded realtime result">
+  </div>
+
+  <button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Scroll to top">↑</button>
+</body>
+</html>

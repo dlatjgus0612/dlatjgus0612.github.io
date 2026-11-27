@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensemble - 임서현 연구원</title>
+    <link rel="stylesheet" href="../css/site-shell.css?v=20261105-3">
+    <script src="../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 0%, #a8b8d0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: #a8b8d0;
+            margin-top: 10px;
+        }
+        .file-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .file-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-item.folder {
+            color: #8fa2ff;
+        }
+        .file-item.folder::before {
+            content: "📁";
+            margin-right: 10px;
+        }
+        .file-item.image::before {
+            content: "🖼️";
+            margin-right: 10px;
+        }
+        .file-item.text::before {
+            content: "📄";
+            margin-right: 10px;
+        }
+        .file-name {
+            color: #fff;
+            text-decoration: none;
+            flex-grow: 1;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #a8b8d0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: #8fa2ff;
+        }
+        .image-preview {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 40px;
+            overflow: auto;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 90vh;
+            margin: 0 auto;
+            display: block;
+        }
+        .image-preview .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .image-preview .image-title {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .breadcrumb {
+            margin: 20px 0;
+            color: #a8b8d0;
+        }
+        .breadcrumb a {
+            color: #8fa2ff;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .breadcrumb a:hover {
+            opacity: 0.8;
+        }
+        .breadcrumb span {
+            margin: 0 10px;
+            color: #a8b8d0;
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .file-list-container {
+            flex: 1;
+            min-width: 0;
+        }
+        .preview-container {
+            width: 300px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 10px;
+            display: none;
+        }
+        .preview-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .preview-title {
+            color: #8fa2ff;
+            font-size: 0.9em;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+        .text-preview {
+            color: #a8b8d0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../" class="back-link">← 돌아가기</a>
+        <div class="header">
+            <h1>Ensemble for TC</h1>
+            <p>Ensemble Forecasting and Analysis for TC</p>
+        </div>
+        <div class="breadcrumb" id="breadcrumb">
+            <a href="#" onclick="navigateTo('')">Ensemble</a>
+        </div>
+        <div class="content-wrapper">
+            <div class="file-list-container">
+                <div class="file-list" id="fileList">
+                    <!-- 파일 목록이 여기에 동적으로 표시됩니다 -->
+                </div>
+            </div>
+            <div class="preview-container" id="sidePreview">
+                <img id="sidePreviewImage" style="display: none" src="" alt="">
+                <div id="sidePreviewText" class="text-preview" style="display: none"></div>
+                <div class="preview-title" id="sidePreviewTitle"></div>
+            </div>
+        </div>
+    </div>
+    <div class="image-preview" id="imagePreview">
+        <div class="close" onclick="closePreview()">×</div>
+        <div class="image-title" id="imageTitle"></div>
+        <img id="previewImage" src="" alt="">
+    </div>
+    <script>
+        // 전역 변수 선언
+        let currentPath = '';
+        const CURRENT_DIR = 'Ensemble';
+        const BASE_PATH = '/home/sjpark/ish';
+        
+        // 폴더 및 파일 데이터 (유지보수 용이성을 위해 상단에 정의)
+        const FOLDERS = [
+            '2020', 
+            '2022', 
+            '2023', 
+            '2024'
+        ];
+        const FOLDER_CONTENTS = {
+            '/2020': [
+                { name: 'MAYSAK', type: 'folder' },
+                { name: 'HAISHEN', type: 'folder' }
+            ],
+            '/2022': [
+                { name: 'HINNAMNOR', type: 'folder' }
+            ],
+            '/2023': [
+                { name: 'KHANUN', type: 'folder' }
+            ],
+            '/2024': [
+                { name: 'SHANSHAN', type: 'folder' },
+                { name: 'BEBINCA', type: 'folder' }
+            ],
+            '/2024/SHANSHAN': [
+                { name: 'gencast-0.25_ensemble8_20240821T18_result', type: 'folder' },
+                { name: 'gencast-1.0-Mini_ensemble8_20240821T18_result', type: 'folder' },
+                { name: 'gencast-1.0_ensemble8_20240821T18_result', type: 'folder' }
+            ],
+            '/2024/BEBINCA': [
+                { name: 'gencast-0.25_ensemble8_20240910T12_result', type: 'folder' }
+            ],
+            '/2024/SHANSHAN/gencast-0.25_ensemble8_20240821T18_result': [
+                { name: 'gencast-0.25_ensemble_20240821T18.grib_ensemble_msl.png', type: 'image' },
+                { name: 'gencast-0.25_ensemble_20240821T18.grib_ensemble_mws.png', type: 'image' },
+                { name: 'gencast-0.25_ensemble_20240821T18.grib_ensemble_tracks.png', type: 'image' },
+                { name: 'gencast-0.25_ensemble_20240821T18.grib_error_msl.png', type: 'image' },
+                { name: 'gencast-0.25_ensemble_20240821T18.grib_error_mws.png', type: 'image' }
+            ],
+            '/2024/SHANSHAN/gencast-1.0-Mini_ensemble8_20240821T18_result': [
+                { name: 'gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_msl.png', type: 'image' },
+                { name: 'gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_mws.png', type: 'image' },
+                { name: 'gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_tracks.png', type: 'image' },
+                { name: 'gencast-1.0-Mini_ensemble_20240821T18.grib_error_msl.png', type: 'image' },
+                { name: 'gencast-1.0-Mini_ensemble_20240821T18.grib_error_mws.png', type: 'image' }
+            ],
+            '/2024/SHANSHAN/gencast-1.0_ensemble8_20240821T18_result': [
+                { name: 'gencast-1.0_ensemble_20240821T18.grib_ensemble_msl.png', type: 'image' },
+                { name: 'gencast-1.0_ensemble_20240821T18.grib_ensemble_mws.png', type: 'image' },
+                { name: 'gencast-1.0_ensemble_20240821T18.grib_ensemble_tracks.png', type: 'image' },
+                { name: 'gencast-1.0_ensemble_20240821T18.grib_error_msl.png', type: 'image' },
+                { name: 'gencast-1.0_ensemble_20240821T18.grib_error_mws.png', type: 'image' }
+            ]
+        };
+        
+        // 지원하는 파일 타입 정의
+        const FILE_TYPES = {
+            IMAGE: ['jpg', 'jpeg', 'png', 'gif'],
+            TEXT: ['txt', 'log', 'md', 'json', 'xml', 'csv']
+        };
+
+        /**
+         * 경로 표시 업데이트 함수
+         */
+        function updateBreadcrumb() {
+            const parts = currentPath.split('/').filter(p => p);
+            let html = `<a href="#" onclick="navigateTo('')">${CURRENT_DIR}</a>`;
+            let path = '';
+            
+            parts.forEach((part, index) => {
+                path += '/' + part;
+                html += ` <span>›</span> <a href="#" onclick="navigateTo('${path}')">${part}</a>`;
+            });
+            
+            document.getElementById('breadcrumb').innerHTML = html;
+        }
+
+        /**
+         * 사이드 프리뷰 표시 함수
+         * @param {string} filePath - 파일 경로
+         * @param {string} fileName - 파일 이름
+         * @param {string} type - 파일 타입 ('image' 또는 'text')
+         */
+        async function showSidePreview(filePath, fileName, type) {
+            const preview = document.getElementById('sidePreview');
+            const image = document.getElementById('sidePreviewImage');
+            const text = document.getElementById('sidePreviewText');
+            const title = document.getElementById('sidePreviewTitle');
+            
+            const baseUrl = window.location.pathname.includes('/ish/') ? '/ish/' : '/';
+            const fileUrl = baseUrl + CURRENT_DIR + filePath;
+            
+            title.textContent = fileName;
+            preview.style.display = 'block';
+            
+            if (type === 'image') {
+                image.style.display = 'block';
+                text.style.display = 'none';
+                image.src = fileUrl;
+                
+                image.onerror = function() {
+                    const altPath = baseUrl + filePath;
+                    image.src = altPath;
+                    
+                    image.onerror = function() {
+                        preview.style.display = 'none';
+                    };
+                };
+            } else if (type === 'text') {
+                image.style.display = 'none';
+                text.style.display = 'block';
+                
+                try {
+                    const response = await fetch(fileUrl);
+                    if (!response.ok) throw new Error('Failed to fetch text content');
+                    const content = await response.text();
+                    text.textContent = content;
+                } catch (error) {
+                    console.error('텍스트 파일 로드 실패:', error);
+                    preview.style.display = 'none';
+                }
+            }
+        }
+
+        /**
+         * 사이드 프리뷰 숨기기 함수
+         */
+        function hideSidePreview() {
+            const preview = document.getElementById('sidePreview');
+            preview.style.display = 'none';
+            document.getElementById('sidePreviewImage').src = '';
+            document.getElementById('sidePreviewText').textContent = '';
+        }
+
+        /**
+         * 이미지 전체화면 프리뷰 표시 함수
+         * @param {string} imagePath - 이미지 경로
+         * @param {string} fileName - 파일 이름
+         */
+        function showPreview(imagePath, fileName) {
+            const preview = document.getElementById('imagePreview');
+            const image = document.getElementById('previewImage');
+            const title = document.getElementById('imageTitle');
+            
+            const baseUrl = window.location.pathname.includes('/ish/') ? '/ish/' : '/';
+            const imageUrl = baseUrl + CURRENT_DIR + imagePath;
+            
+            image.src = imageUrl;
+            title.textContent = fileName;
+            preview.style.display = 'block';
+
+            image.onerror = function() {
+                const altPath = baseUrl + imagePath;
+                image.src = altPath;
+                
+                image.onerror = function() {
+                    alert('이미지를 불러올 수 없습니다.');
+                    closePreview();
+                };
+            };
+        }
+
+        /**
+         * 이미지 전체화면 프리뷰 닫기 함수
+         */
+        function closePreview() {
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('previewImage').src = '';
+        }
+
+        /**
+         * 경로 이동 함수
+         * @param {string} path - 이동할 경로
+         */
+        async function navigateTo(path) {
+            currentPath = path;
+            updateBreadcrumb();
+            await loadDirectoryContents(path);
+        }
+
+        /**
+         * 파일 항목 생성 함수 (코드 중복 제거)
+         * @param {Object} file - 파일 정보 객체
+         * @param {string} path - 현재 경로
+         * @returns {HTMLElement} - 생성된 파일 항목 요소
+         */
+        function createFileItem(file, path) {
+            const fileItem = document.createElement('div');
+            fileItem.className = `file-item ${file.type}`;
+            
+            const fileName = document.createElement('span');
+            fileName.className = 'file-name';
+            fileName.textContent = file.name;
+            
+            const fullPath = path + '/' + file.name;
+            
+            if (file.type === 'image') {
+                fileItem.onclick = () => showPreview(fullPath, BASE_PATH + '/' + CURRENT_DIR + fullPath);
+                fileItem.onmouseenter = () => showSidePreview(fullPath, BASE_PATH + '/' + CURRENT_DIR + fullPath, 'image');
+                fileItem.onmouseleave = () => hideSidePreview();
+            } else if (file.type === 'text') {
+                fileItem.onmouseenter = () => showSidePreview(fullPath, BASE_PATH + '/' + CURRENT_DIR + fullPath, 'text');
+                fileItem.onmouseleave = () => hideSidePreview();
+            }
+            
+            fileItem.appendChild(fileName);
+            return fileItem;
+        }
+
+        /**
+         * 디렉토리 내용 로드 함수
+         * @param {string} path - 로드할 경로
+         */
+        async function loadDirectoryContents(path = '') {
+            const fileList = document.getElementById('fileList');
+            try {
+                // 루트 디렉토리일 경우 폴더 목록 직접 표시
+                if (path === '') {
+                    fileList.innerHTML = '';
+                    
+                    // 폴더 목록 표시
+                    FOLDERS.forEach(folder => {
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'file-item folder';
+                        
+                        const fileName = document.createElement('span');
+                        fileName.className = 'file-name';
+                        fileName.textContent = folder;
+                        
+                        fileItem.onclick = () => navigateTo('/' + folder);
+                        
+                        fileItem.appendChild(fileName);
+                        fileList.appendChild(fileItem);
+                    });
+                    
+                    return;
+                }
+                
+                // 정의된 폴더 내용 표시
+                if (FOLDER_CONTENTS[path]) {
+                    fileList.innerHTML = '';
+                    
+                    // 파일 목록 표시
+                    FOLDER_CONTENTS[path].forEach(file => {
+                        const fileItem = createFileItem(file, path);
+                        fileList.appendChild(fileItem);
+                    });
+                    
+                    return;
+                }
+                
+                // 그 외 경로는 서버에서 로드
+                const response = await fetch(path);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch directory contents');
+                }
+                
+                const text = await response.text();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(text, 'text/html');
+                
+                fileList.innerHTML = '';
+                
+                const links = Array.from(doc.getElementsByTagName('a'));
+                
+                // 폴더를 먼저, 그 다음 파일 순으로 정렬
+                links.sort((a, b) => {
+                    const aIsDir = a.href.endsWith('/');
+                    const bIsDir = b.href.endsWith('/');
+                    if (aIsDir && !bIsDir) return -1;
+                    if (!aIsDir && bIsDir) return 1;
+                    return a.textContent.localeCompare(b.textContent);
+                });
+
+                links.forEach(link => {
+                    const linkText = link.textContent;
+                    if (linkText === 'Parent Directory' || linkText === '../') return;
+                    
+                    const fileItem = document.createElement('div');
+                    const isDirectory = link.href.endsWith('/');
+                    fileItem.className = `file-item ${isDirectory ? 'folder' : 'file'}`;
+                    
+                    const fileName = document.createElement('span');
+                    fileName.className = 'file-name';
+                    
+                    if (isDirectory) {
+                        fileName.textContent = linkText.replace(/\/$/, '');
+                        fileItem.onclick = () => navigateTo(path + '/' + linkText);
+                    } else {
+                        const fullPath = path + '/' + linkText;
+                        fileName.textContent = linkText;
+                        
+                        // 파일 확장자 확인
+                        const extension = linkText.split('.').pop().toLowerCase();
+                        
+                        if (FILE_TYPES.IMAGE.includes(extension)) {
+                            fileItem.className = 'file-item image';
+                            fileItem.onclick = () => showPreview(fullPath, BASE_PATH + '/' + CURRENT_DIR + fullPath);
+                            fileItem.onmouseenter = () => showSidePreview(fullPath, BASE_PATH + '/' + CURRENT_DIR + fullPath, 'image');
+                            fileItem.onmouseleave = () => hideSidePreview();
+                        } else if (FILE_TYPES.TEXT.includes(extension)) {
+                            fileItem.className = 'file-item text';
+                            fileItem.onmouseenter = () => showSidePreview(fullPath, BASE_PATH + '/' + CURRENT_DIR + fullPath, 'text');
+                            fileItem.onmouseleave = () => hideSidePreview();
+                        }
+                    }
+                    
+                    fileItem.appendChild(fileName);
+                    fileList.appendChild(fileItem);
+                });
+            } catch (error) {
+                console.error('Error loading directory contents:', error);
+                fileList.innerHTML = '<p>디렉토리 내용을 불러올 수 없습니다.</p>';
+            }
+        }
+
+        // ESC 키로 이미지 프리뷰 닫기
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePreview();
+            }
+        });
+
+        // 페이지 로드 시 초기화
+        window.addEventListener('load', () => navigateTo(''));
+    </script>
+</body>
+</html>

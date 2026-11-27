@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHANSHAN - 임서현 연구원</title>
+    <link rel="stylesheet" href="../../../css/site-shell.css?v=20261105-3">
+    <script src="../../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 0%, #a8b8d0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: #a8b8d0;
+            margin-top: 10px;
+        }
+        .file-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: relative;
+            min-height: 24px;
+            box-sizing: border-box;
+        }
+        .file-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-item.folder::before {
+            content: "📁";
+            margin-right: 10px;
+        }
+        .file-item.file::before {
+            content: "📄";
+            margin-right: 10px;
+        }
+        .file-item.image::before {
+            content: "🖼️";
+            margin-right: 10px;
+        }
+        .file-item.text::before {
+            content: "📝";
+            margin-right: 10px;
+        }
+        .file-name {
+            color: #fff;
+            text-decoration: none;
+            flex-grow: 1;
+            word-break: break-all;
+            word-wrap: break-word;
+            position: relative;
+            z-index: 1;
+        }
+        .file-name a {
+            word-break: break-all;
+            word-wrap: break-word;
+            display: inline-block;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #a8b8d0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: #8fa2ff;
+        }
+        .image-preview {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 40px;
+            overflow: auto;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 90vh;
+            margin: 0 auto;
+            display: block;
+        }
+        .image-preview .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .image-preview .image-title {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .breadcrumb {
+            margin-bottom: 20px;
+            color: #a8b8d0;
+        }
+        .breadcrumb a {
+            color: #8fa2ff;
+            text-decoration: none;
+        }
+        .breadcrumb span {
+            margin: 0 10px;
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .file-list-container {
+            flex: 1;
+            min-width: 0;
+        }
+        .preview-container {
+            width: 300px;
+            position: fixed;
+            top: 100px;
+            right: 50px;
+            height: auto;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            pointer-events: none; /* Allow clicks to pass through */
+            transition: opacity 0.2s;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        .preview-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .preview-title {
+            color: #8fa2ff;
+            font-size: 0.9em;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+        .text-preview {
+            color: #a8b8d0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        /* 폴더 확장 스타일 */
+        .folder-content {
+            margin-left: 20px;
+            display: none;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        .folder-expanded .folder-content {
+            display: block;
+        }
+        .folder-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+        .folder-toggle::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 5px;
+            transition: transform 0.2s;
+        }
+        .folder-expanded .folder-toggle::before {
+            transform: rotate(90deg);
+        }
+        
+        /* 이미지 그리드 스타일 */
+        .tracks-slider {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+            margin-bottom: 30px;
+            overflow: hidden; /* Prevent content overflow */
+        }
+        .tracks-slider h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8fa2ff;
+        }
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+        .track-item {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: auto !important; /* Override any inline styles */
+            min-height: auto !important; /* Remove minimum height constraint */
+            justify-content: flex-start;
+        }
+        .track-item img {
+            width: 100%;
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .track-caption {
+            margin-top: 10px;
+            text-align: center;
+            color: #a8b8d0;
+            font-size: 0.9em;
+            padding: 0 5px;
+            width: 100%;
+        }
+        
+        /* 반응형 레이아웃을 위한 미디어 쿼리 */
+        @media (max-width: 900px) {
+            .tracks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .tracks-grid {
+                grid-template-columns: 1fr;
+            }
+            .track-item img {
+                max-height: 250px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../../" class="back-link">← 돌아가기</a>
+        <div class="header">
+            <h1>태풍 SHANSHAN (10_SHANSHAN)</h1>
+            <p>Ensemble Forecasting and Analysis for SHANSHAN</p>
+        </div>
+        <div class="breadcrumb" id="breadcrumb">
+            <a href="../../" onclick="event.preventDefault(); window.location.href='../../'">Ensemble</a>
+            <span>/</span>
+            <a href="../" onclick="event.preventDefault(); window.location.href='../'">2024</a>
+            <span>/</span>
+            <a href="#" onclick="event.preventDefault();">SHANSHAN</a>
+        </div>
+        <div class="tracks-slider">
+            <h2>태풍 경로 비교</h2>
+            <div class="tracks-grid">
+                <div class="track-item">
+                    <img src="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_tracks.png" alt="Gencast 0.25 Ensemble Tracks">
+                    <div class="track-caption">Gencast 0.25 Ensemble Tracks<br>(0.25° 해상도)</div>
+                </div>
+                <div class="track-item">
+                    <img src="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_tracks.png" alt="Gencast 1.0 Ensemble Tracks">
+                    <div class="track-caption">Gencast 1.0 Ensemble Tracks<br>(1.0° 해상도)</div>
+                </div>
+                <div class="track-item">
+                    <img src="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_tracks.png" alt="Gencast 1.0 Mini Ensemble Tracks">
+                    <div class="track-caption">Gencast 1.0 Mini Ensemble Tracks<br>(1.0° 해상도 경량화)</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 태풍 강도 비교 (MSL) -->
+        <div class="tracks-slider">
+            <h2>태풍 강도 비교 (해면기압)</h2>
+            <div class="tracks-grid">
+                <div class="track-item">
+                    <img src="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_msl.png" alt="Gencast 0.25 Ensemble MSL">
+                    <div class="track-caption">Gencast 0.25 Ensemble MSL<br>(0.25° 해상도)</div>
+                </div>
+                <div class="track-item">
+                    <img src="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_msl.png" alt="Gencast 1.0 Ensemble MSL">
+                    <div class="track-caption">Gencast 1.0 Ensemble MSL<br>(1.0° 해상도)</div>
+                </div>
+                <div class="track-item">
+                    <img src="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_msl.png" alt="Gencast 1.0 Mini Ensemble MSL">
+                    <div class="track-caption">Gencast 1.0 Mini Ensemble MSL<br>(1.0° 해상도 경량화)</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 태풍 강도 비교 (MWS) -->
+        <div class="tracks-slider">
+            <h2>태풍 강도 비교 (최대풍속)</h2>
+            <div class="tracks-grid">
+                <div class="track-item">
+                    <img src="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_mws.png" alt="Gencast 0.25 Ensemble MWS">
+                    <div class="track-caption">Gencast 0.25 Ensemble MWS<br>(0.25° 해상도)</div>
+                </div>
+                <div class="track-item">
+                    <img src="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_mws.png" alt="Gencast 1.0 Ensemble MWS">
+                    <div class="track-caption">Gencast 1.0 Ensemble MWS<br>(1.0° 해상도)</div>
+                </div>
+                <div class="track-item">
+                    <img src="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_mws.png" alt="Gencast 1.0 Mini Ensemble MWS">
+                    <div class="track-caption">Gencast 1.0 Mini Ensemble MWS<br>(1.0° 해상도 경량화)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="file-list-container">
+                <h3 style="color: #8fa2ff; margin-bottom: 15px;">모델별 결과 폴더</h3>
+                <div class="file-list" id="fileList">
+                    <div class="file-item folder">
+                        <span class="file-name folder-toggle">gencast-0.25_ensemble8_20240821T18_result</span>
+                        <div class="folder-content">
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_msl.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_msl.png', 'image')" onmouseleave="hideSidePreview()">gencast-0.25_ensemble_20240821T18.grib_ensemble_msl.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_mws.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_mws.png', 'image')" onmouseleave="hideSidePreview()">gencast-0.25_ensemble_20240821T18.grib_ensemble_mws.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_tracks.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_ensemble_tracks.png', 'image')" onmouseleave="hideSidePreview()">gencast-0.25_ensemble_20240821T18.grib_ensemble_tracks.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_error_msl.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_error_msl.png', 'image')" onmouseleave="hideSidePreview()">gencast-0.25_ensemble_20240821T18.grib_error_msl.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_error_mws.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-0.25_ensemble8_20240821T18_result/gencast-0.25_ensemble_20240821T18.grib_error_mws.png', 'image')" onmouseleave="hideSidePreview()">gencast-0.25_ensemble_20240821T18.grib_error_mws.png</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="file-item folder">
+                        <span class="file-name folder-toggle">gencast-1.0-Mini_ensemble8_20240821T18_result</span>
+                        <div class="folder-content">
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_msl.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_msl.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_msl.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_mws.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_mws.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_mws.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_tracks.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_tracks.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0-Mini_ensemble_20240821T18.grib_ensemble_tracks.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_error_msl.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_error_msl.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0-Mini_ensemble_20240821T18.grib_error_msl.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_error_mws.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0-Mini_ensemble8_20240821T18_result/gencast-1.0-Mini_ensemble_20240821T18.grib_error_mws.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0-Mini_ensemble_20240821T18.grib_error_mws.png</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="file-item folder">
+                        <span class="file-name folder-toggle">gencast-1.0_ensemble8_20240821T18_result</span>
+                        <div class="folder-content">
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_msl.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_msl.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0_ensemble_20240821T18.grib_ensemble_msl.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_mws.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_mws.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0_ensemble_20240821T18.grib_ensemble_mws.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_tracks.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_ensemble_tracks.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0_ensemble_20240821T18.grib_ensemble_tracks.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_error_msl.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_error_msl.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0_ensemble_20240821T18.grib_error_msl.png</a></span>
+                            </div>
+                            <div class="file-item image">
+                                <span class="file-name"><a href="gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_error_mws.png" style="color: inherit; text-decoration: none;" onmouseenter="showSidePreview('gencast-1.0_ensemble8_20240821T18_result/gencast-1.0_ensemble_20240821T18.grib_error_mws.png', 'image')" onmouseleave="hideSidePreview()">gencast-1.0_ensemble_20240821T18.grib_error_mws.png</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-container" id="previewContainer">
+                <img id="previewImage" src="" alt="Preview">
+                <div class="preview-title" id="previewTitle"></div>
+                <div class="text-preview" id="textPreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 폴더 토글 기능
+            const folderToggles = document.querySelectorAll('.folder-toggle');
+            folderToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const folderItem = this.closest('.file-item');
+                    folderItem.classList.toggle('folder-expanded');
+                });
+            });
+        });
+        
+        // 사이드 프리뷰 표시 함수
+        function showSidePreview(path, type) {
+            const previewContainer = document.getElementById('previewContainer');
+            const previewImage = document.getElementById('previewImage');
+            const previewTitle = document.getElementById('previewTitle');
+            const textPreview = document.getElementById('textPreview');
+            
+            // 마우스 위치에 따라 프리뷰 위치 조정
+            const updatePreviewPosition = function(e) {
+                // 화면 오른쪽에 고정
+                previewContainer.style.top = Math.max(50, e.clientY - 100) + 'px';
+            };
+            
+            // 마우스 이동 이벤트 리스너 추가
+            document.addEventListener('mousemove', updatePreviewPosition);
+            
+            // hideSidePreview 함수에서 이벤트 리스너 제거하도록 수정
+            window.currentMouseMoveListener = updatePreviewPosition;
+            
+            previewContainer.style.display = 'block';
+            previewContainer.style.opacity = '1';
+            previewTitle.textContent = path.split('/').pop();
+            
+            if (type === 'image') {
+                previewImage.src = path;
+                previewImage.style.display = 'block';
+                textPreview.style.display = 'none';
+            } else if (type === 'text') {
+                previewImage.style.display = 'none';
+                textPreview.style.display = 'block';
+                
+                fetch(path)
+                    .then(response => response.text())
+                    .then(text => {
+                        textPreview.textContent = text.substring(0, 500) + (text.length > 500 ? '...' : '');
+                    })
+                    .catch(error => {
+                        textPreview.textContent = '텍스트를 불러올 수 없습니다.';
+                    });
+            }
+        }
+        
+        // 사이드 프리뷰 숨기기 함수
+        function hideSidePreview() {
+            const previewContainer = document.getElementById('previewContainer');
+            previewContainer.style.opacity = '0';
+            
+            // 마우스 이동 이벤트 리스너 제거
+            if (window.currentMouseMoveListener) {
+                document.removeEventListener('mousemove', window.currentMouseMoveListener);
+                window.currentMouseMoveListener = null;
+            }
+            
+            setTimeout(() => {
+                previewContainer.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</body>
+</html>

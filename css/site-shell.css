@@ -1,0 +1,144 @@
+/* Shared site shell: the top navigation bar injected on every page.
+   Self-contained: it defines only --shell-* tokens, so each page keeps its own palette. */
+
+.shell-bar {
+  --shell-ground: #dedad3;
+  --shell-ink: #0a0a0a;
+  --shell-muted: #5c5852;
+  --shell-accent: #256f82;
+  --shell-margin: clamp(16px, 2.2vw, 32px);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 56px;
+  padding: 0 var(--shell-margin);
+  background: var(--shell-ground);
+  color: var(--shell-ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+html.has-site-shell body {
+  padding-top: 56px;
+}
+
+.shell-bar a {
+  color: var(--shell-ink);
+  text-decoration: none;
+}
+
+.shell-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.shell-nav a:not(.shell-action) {
+  padding: 8px 0;
+  color: var(--shell-muted);
+  transition: color 160ms ease;
+}
+
+.shell-nav a:not(.shell-action):hover,
+.shell-nav a[aria-current="page"] {
+  color: var(--shell-ink);
+}
+
+.shell-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.shell-bar .shell-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  background: var(--shell-ink);
+  color: var(--shell-ground);
+  font-weight: 600;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.shell-bar .shell-action:hover {
+  background: var(--shell-accent);
+}
+
+.shell-bar .shell-action:active {
+  transform: translateY(1px);
+}
+
+.shell-bar a:focus-visible,
+.shell-toggle:focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 3px;
+}
+
+.shell-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--shell-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .shell-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .shell-nav {
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--shell-margin) 20px;
+    background: var(--shell-ground);
+    box-shadow: 0 16px 32px rgba(10, 10, 10, 0.12); /* taste-skill-ignore: floating menu */
+  }
+
+  html.shell-open .shell-nav {
+    display: flex;
+  }
+
+  .shell-nav a:not(.shell-action) {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 17px;
+  }
+
+  .shell-bar .shell-action {
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-bar * {
+    transition: none;
+  }
+}

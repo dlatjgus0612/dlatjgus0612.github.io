@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front - 임서현 연구원</title>
+    <link rel="stylesheet" href="../../css/site-shell.css?v=20261105-3">
+    <script src="../../assets/js/site-shell.js?v=20261105-3" defer></script>
+    <style>
+        body {
+            font-family: 'Pretendard', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0d1230 0%, #0a0e27 100%);
+            color: #edf0ff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #a8b8d0; text-decoration: none; transition: color 0.3s; }
+        .back-link:hover { color: #8fa2ff; }
+        .page-header { padding: 20px 0 6px; }
+        .page-header .kicker { margin: 0 0 8px; color: #8fa2ff; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.05em; text-transform: uppercase; }
+        .page-header h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+        .page-header p { margin: 10px 0 0; color: #8a93c4; }
+        .card-grid { display: grid; gap: 16px; margin-top: 26px; }
+        .card { padding: 20px; border: 1px solid #252d5c; border-radius: 10px; background: rgba(19, 24, 54, 0.8); }
+        .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+        .card p { margin: 0; color: #8a93c4; font-size: 0.95rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .chips span { padding: 4px 10px; border: 1px solid rgba(102, 126, 234, 0.4); border-radius: 999px; background: rgba(102, 126, 234, 0.12); color: #8fa2ff; font-size: 0.8rem; font-weight: 700; }
+        .card.has-shot { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+        .card.has-shot .shot { margin: 0; }
+        .card.has-shot .shot a { display: block; border: 1px solid #252d5c; border-radius: 8px; overflow: hidden; background: #0a0e27; transition: border-color 0.3s, transform 0.3s; }
+        .card.has-shot .shot a:hover { border-color: rgba(102, 126, 234, 0.7); transform: translateY(-2px); }
+        .card.has-shot .shot img { display: block; width: 100%; height: auto; }
+        .card.has-shot .shot figcaption { margin-top: 6px; color: #6f78a8; font-size: 0.75rem; text-align: center; }
+        @media (max-width: 720px) { .card.has-shot { grid-template-columns: 1fr; } .card.has-shot .shot { order: -1; } }
+    </style>
+    <link rel="stylesheet" href="../../css/pages.css?v=20261105-3">
+</head>
+<body>
+    <div class="container">
+        <a href="../../" class="back-link">← 돌아가기</a>
+        <div class="page-header">
+            <p class="kicker">Web · Frontend</p>
+            <h1>Frontend Stack</h1>
+            <p>How the web front-ends in this research work are built.</p>
+        </div>
+
+        <div class="card-grid">
+            <article class="card has-shot">
+                <div>
+                    <h3>This research portal — framework-free</h3>
+                    <p>ish.typhoon.kr is hand-written HTML/CSS/JS with no build step. Content is
+                        data-driven: realtime forecast pages, posters, and tool links render from JSON
+                        manifests, and a single shared script injects the sidebar shell on every page
+                        for a unified look.</p>
+                    <div class="chips">
+                        <span>HTML · CSS · JS</span>
+                        <span>JSON manifests</span>
+                        <span>Shared sidebar shell</span>
+                        <span>Responsive / dark UI</span>
+                    </div>
+                </div>
+                <figure class="shot">
+                    <a href="../../assets/sites/ishsite.jpg" target="_blank" rel="noopener">
+                        <img src="../../assets/sites/ishsite.jpg" alt="ish.typhoon.kr research portal home" loading="lazy">
+                    </a>
+                    <figcaption>ish.typhoon.kr · research portal</figcaption>
+                </figure>
+            </article>
+
+            <article class="card has-shot">
+                <div>
+                    <h3>KTRI institute website</h3>
+                    <p>Public website for the Korea Typhoon Research Institute — research areas,
+                        publications, typhoon information, and AI model pages behind a unified
+                        search (typhoon name, year, model, report, dataset), with live counters for
+                        active typhoons and available AI models and a KO/EN language switch.</p>
+                    <div class="chips">
+                        <span>Public site</span>
+                        <span>Unified search</span>
+                        <span>Realtime counters</span>
+                        <span>KO / EN</span>
+                    </div>
+                </div>
+                <figure class="shot">
+                    <a href="../../assets/sites/ktrisite.jpg" target="_blank" rel="noopener">
+                        <img src="../../assets/sites/ktrisite.jpg" alt="KTRI institute website home" loading="lazy">
+                    </a>
+                    <figcaption>KTRI · institute website</figcaption>
+                </figure>
+            </article>
+
+            <article class="card has-shot">
+                <div>
+                    <h3>Typhoon Research Center service</h3>
+                    <p>The operational typhoon service (typhoon.kr) runs a React single-page
+                        application on top of a Spring backend, serving forecasts, bulletins, and
+                        archive views.</p>
+                    <div class="chips">
+                        <span>React</span>
+                        <span>SPA</span>
+                    </div>
+                </div>
+                <figure class="shot">
+                    <a href="../../assets/sites/trcsite.jpg" target="_blank" rel="noopener">
+                        <img src="../../assets/sites/trcsite.jpg" alt="typhoon.kr Typhoon Research Center service home" loading="lazy">
+                    </a>
+                    <figcaption>typhoon.kr · operational service</figcaption>
+                </figure>
+            </article>
+
+            <article class="card has-shot">
+                <div>
+                    <h3>Internal web apps</h3>
+                    <p>Institute-internal tools are built with Next.js — TRC-NET handles approval
+                        workflows, document tracking, a shared team calendar (business trips, leave,
+                        Google Calendar sync), PDF generation matching official document forms,
+                        mobile layouts, and an English language mode shaped by real user feedback.</p>
+                    <div class="chips">
+                        <span>Next.js</span>
+                        <span>Approval workflow</span>
+                        <span>Team calendar</span>
+                        <span>PDF output</span>
+                        <span>Mobile-first</span>
+                        <span>i18n</span>
+                    </div>
+                </div>
+                <figure class="shot">
+                    <a href="../../assets/sites/trcnet.jpg" target="_blank" rel="noopener">
+                        <img src="../../assets/sites/trcnet.jpg" alt="TRC-NET internal dashboard" loading="lazy">
+                    </a>
+                    <figcaption>TRC-NET · internal dashboard</figcaption>
+                </figure>
+            </article>
+
+            <article class="card">
+                <h3>Practices</h3>
+                <p>Reusable components over duplication, accessibility basics (skip links, ARIA
+                    labels, focus states), reduced-motion support, and manifest-driven rendering so
+                    new content ships without touching markup.</p>
+            </article>
+        </div>
+    </div>
+</body>
+</html>
