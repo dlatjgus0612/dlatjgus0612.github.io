@@ -7,28 +7,28 @@
   },
   "posters": [
     {
-      "file": "posters/poster1.png",
+      "file": "data/posters/poster1.png",
       "order": 1,
       "venue": "AOGS 2025",
       "title": "Analysis of AI-based Global Models at WP",
       "description": "Performance Analysis of AI-based Global Models in Tropical Cyclone Forecasting"
     },
     {
-      "file": "posters/poster2.png",
+      "file": "data/posters/poster2.png",
       "order": 2,
       "venue": "ECMWF Workshop 2025",
       "title": "Assessing AI-based Models at TC track and intensity",
       "description": "Assessing AI-based Global Weather Models for North Pacific Tropical Cyclone Track and Intensity Forecasts"
     },
     {
-      "file": "posters/poster3.png",
+      "file": "data/posters/poster3.png",
       "order": 3,
       "venue": "KSO 2025",
       "title": "Intensity & Track Correction Comparison for WP, EP",
       "description": "Intensity calibration of WP, EP using various methods. In particular, focus on XGBoost correction."
     },
     {
-      "file": "posters/poster4.png",
+      "file": "data/posters/poster4.png",
       "order": 4,
       "venue": "KMS · KSO 2026",
       "title": "Bred Vector 초기 섭동 기반 AI 기상모델의 열대저기압 경로 앙상블 예측",

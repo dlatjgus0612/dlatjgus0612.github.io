@@ -1,0 +1,1062 @@
+{
+  "generatedAt": "2026-11-27T06:06:59Z",
+  "schemaVersion": 1,
+  "year": "2025",
+  "root": "AI-MODELS/realtime/2025",
+  "dataTypes": [
+    "track",
+    "mslp",
+    "mws"
+  ],
+  "contact": {
+    "github": "https://github.com/dlatjgus0612",
+    "email": "ish@typhoon.kr"
+  },
+  "activeSlug": "koto",
+  "storms": [
+    {
+      "slug": "koto",
+      "year": "2025",
+      "name": "KOTO",
+      "displayName": "Koto",
+      "code": "27_KOTO",
+      "updateDate": "2025-11-30T18:00Z",
+      "page": "koto.html",
+      "latestRun": "20251128T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-11-28",
+          "year": "2025",
+          "month": "11",
+          "day": "28",
+          "runs": [
+            {
+              "timestamp": "20251128T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_koto_20251128T06.png",
+                  "path": "../../../data/realtime/2025/koto/multi_track_koto_20251128T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_koto_20251128T06.png",
+                  "path": "../../../data/realtime/2025/koto/multi_mslp_koto_20251128T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_koto_20251128T06.png",
+                  "path": "../../../data/realtime/2025/koto/multi_mws_koto_20251128T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fung-wong",
+      "year": "2025",
+      "name": "FUNG-WONG",
+      "displayName": "Fung Wong",
+      "code": "26_FUNG-WONG",
+      "updateDate": "2025-11-09T18:00Z",
+      "page": "fung-wong.html",
+      "latestRun": "20251108T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-11-08",
+          "year": "2025",
+          "month": "11",
+          "day": "08",
+          "runs": [
+            {
+              "timestamp": "20251108T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_fung-wong_20251108T00.png",
+                  "path": "../../../data/realtime/2025/fung-wong/multi_track_fung-wong_20251108T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_fung-wong_20251108T00.png",
+                  "path": "../../../data/realtime/2025/fung-wong/multi_mslp_fung-wong_20251108T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_fung-wong_20251108T00.png",
+                  "path": "../../../data/realtime/2025/fung-wong/multi_mws_fung-wong_20251108T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kalmaegi",
+      "year": "2025",
+      "name": "KALMAEGI",
+      "displayName": "Kalmaegi",
+      "code": "25_KALMAEGI",
+      "updateDate": "2025-11-05T00:00Z",
+      "page": "kalmaegi.html",
+      "latestRun": "20251104T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-11-04",
+          "year": "2025",
+          "month": "11",
+          "day": "04",
+          "runs": [
+            {
+              "timestamp": "20251104T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_kalmaegi_20251104T00.png",
+                  "path": "../../../data/realtime/2025/kalmaegi/multi_track_kalmaegi_20251104T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_kalmaegi_20251104T00.png",
+                  "path": "../../../data/realtime/2025/kalmaegi/multi_mslp_kalmaegi_20251104T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_kalmaegi_20251104T00.png",
+                  "path": "../../../data/realtime/2025/kalmaegi/multi_mws_kalmaegi_20251104T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fengshen",
+      "year": "2025",
+      "name": "FENGSHEN",
+      "displayName": "Fengshen",
+      "code": "24_FENGSHEN",
+      "updateDate": "2025-10-21T06:00Z",
+      "page": "fengshen.html",
+      "latestRun": "20251018T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-10-18",
+          "year": "2025",
+          "month": "10",
+          "day": "18",
+          "runs": [
+            {
+              "timestamp": "20251018T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_fengshen_20251018T00.png",
+                  "path": "../../../data/realtime/2025/fengshen/multi_track_fengshen_20251018T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_fengshen_20251018T00.png",
+                  "path": "../../../data/realtime/2025/fengshen/multi_mslp_fengshen_20251018T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_fengshen_20251018T00.png",
+                  "path": "../../../data/realtime/2025/fengshen/multi_mws_fengshen_20251018T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nakri",
+      "year": "2025",
+      "name": "NAKRI",
+      "displayName": "Nakri",
+      "code": "23_NAKRI",
+      "updateDate": "2025-10-10T06:00Z",
+      "page": "nakri.html",
+      "latestRun": "20251008T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-10-08",
+          "year": "2025",
+          "month": "10",
+          "day": "08",
+          "runs": [
+            {
+              "timestamp": "20251008T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_nakri_20251008T12.png",
+                  "path": "../../../data/realtime/2025/nakri/multi_track_nakri_20251008T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_nakri_20251008T12.png",
+                  "path": "../../../data/realtime/2025/nakri/multi_mslp_nakri_20251008T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_nakri_20251008T12.png",
+                  "path": "../../../data/realtime/2025/nakri/multi_mws_nakri_20251008T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "halong",
+      "year": "2025",
+      "name": "HALONG",
+      "displayName": "Halong",
+      "code": "22_HALONG",
+      "updateDate": "2025-10-10T06:00Z",
+      "page": "halong.html",
+      "latestRun": "20251005T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-10-05",
+          "year": "2025",
+          "month": "10",
+          "day": "05",
+          "runs": [
+            {
+              "timestamp": "20251005T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_halong_20251005T00.png",
+                  "path": "../../../data/realtime/2025/halong/multi_track_halong_20251005T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_halong_20251005T00.png",
+                  "path": "../../../data/realtime/2025/halong/multi_mslp_halong_20251005T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_halong_20251005T00.png",
+                  "path": "../../../data/realtime/2025/halong/multi_mws_halong_20251005T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "matmo",
+      "year": "2025",
+      "name": "MATMO",
+      "displayName": "Matmo",
+      "code": "21_MATMO",
+      "updateDate": "2025-10-05T18:00Z",
+      "page": "matmo.html",
+      "latestRun": "20251002T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-10-02",
+          "year": "2025",
+          "month": "10",
+          "day": "02",
+          "runs": [
+            {
+              "timestamp": "20251002T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_matmo_20251002T12.png",
+                  "path": "../../../data/realtime/2025/matmo/multi_track_matmo_20251002T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_matmo_20251002T12.png",
+                  "path": "../../../data/realtime/2025/matmo/multi_mslp_matmo_20251002T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_matmo_20251002T12.png",
+                  "path": "../../../data/realtime/2025/matmo/multi_mws_matmo_20251002T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bualoi",
+      "year": "2025",
+      "name": "BUALOI",
+      "displayName": "Bualoi",
+      "code": "20_BUALOI",
+      "updateDate": "2025-09-27T06:00Z",
+      "page": "bualoi.html",
+      "latestRun": "20250924T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-09-24",
+          "year": "2025",
+          "month": "09",
+          "day": "24",
+          "runs": [
+            {
+              "timestamp": "20250924T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_bualoi_20250924T00.png",
+                  "path": "../../../data/realtime/2025/bualoi/multi_track_bualoi_20250924T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_bualoi_20250924T00.png",
+                  "path": "../../../data/realtime/2025/bualoi/multi_mslp_bualoi_20250924T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_bualoi_20250924T00.png",
+                  "path": "../../../data/realtime/2025/bualoi/multi_mws_bualoi_20250924T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "neoguri",
+      "year": "2025",
+      "name": "NEOGURI",
+      "displayName": "Neoguri",
+      "code": "19_NEOGURI",
+      "updateDate": "2025-09-27T06:00Z",
+      "page": "neoguri.html",
+      "latestRun": "20250919T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-09-19",
+          "year": "2025",
+          "month": "09",
+          "day": "19",
+          "runs": [
+            {
+              "timestamp": "20250919T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_neoguri_20250919T00.png",
+                  "path": "../../../data/realtime/2025/neoguri/multi_track_neoguri_20250919T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_neoguri_20250919T00.png",
+                  "path": "../../../data/realtime/2025/neoguri/multi_mslp_neoguri_20250919T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_neoguri_20250919T00.png",
+                  "path": "../../../data/realtime/2025/neoguri/multi_mws_neoguri_20250919T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ragasa",
+      "year": "2025",
+      "name": "RAGASA",
+      "displayName": "Ragasa",
+      "code": "18_RAGASA",
+      "updateDate": "2025-09-24T12:00Z",
+      "page": "ragasa.html",
+      "latestRun": "20250919T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-09-19",
+          "year": "2025",
+          "month": "09",
+          "day": "19",
+          "runs": [
+            {
+              "timestamp": "20250919T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_ragasa_20250919T00.png",
+                  "path": "../../../data/realtime/2025/ragasa/multi_track_ragasa_20250919T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_ragasa_20250919T00.png",
+                  "path": "../../../data/realtime/2025/ragasa/multi_mslp_ragasa_20250919T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_ragasa_20250919T00.png",
+                  "path": "../../../data/realtime/2025/ragasa/multi_mws_ragasa_20250919T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mitag",
+      "year": "2025",
+      "name": "MITAG",
+      "displayName": "Mitag",
+      "code": "17_MITAG",
+      "updateDate": "2025-09-19T12:00Z",
+      "page": "mitag.html",
+      "latestRun": "20250919T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-09-19",
+          "year": "2025",
+          "month": "09",
+          "day": "19",
+          "runs": [
+            {
+              "timestamp": "20250919T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_mitag_20250919T00.png",
+                  "path": "../../../data/realtime/2025/mitag/multi_track_mitag_20250919T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_mitag_20250919T00.png",
+                  "path": "../../../data/realtime/2025/mitag/multi_mslp_mitag_20250919T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_mitag_20250919T00.png",
+                  "path": "../../../data/realtime/2025/mitag/multi_mws_mitag_20250919T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tapah",
+      "year": "2025",
+      "name": "TAPAH",
+      "displayName": "Tapah",
+      "code": "16_TAPAH",
+      "updateDate": "2025-09-08T00:00Z",
+      "page": "tapah.html",
+      "latestRun": "20250906T18",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-09-06",
+          "year": "2025",
+          "month": "09",
+          "day": "06",
+          "runs": [
+            {
+              "timestamp": "20250906T18",
+              "hour": "18",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_tapah_20250906T18.png",
+                  "path": "../../../data/realtime/2025/tapah/multi_track_tapah_20250906T18.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_tapah_20250906T18.png",
+                  "path": "../../../data/realtime/2025/tapah/multi_mslp_tapah_20250906T18.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_tapah_20250906T18.png",
+                  "path": "../../../data/realtime/2025/tapah/multi_mws_tapah_20250906T18.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "peipah",
+      "year": "2025",
+      "name": "PEIPAH",
+      "displayName": "Peipah",
+      "code": "15_PEIPAH",
+      "updateDate": "2025-09-04T03:00+09:00",
+      "page": "peipah.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "nongfa",
+      "year": "2025",
+      "name": "NONGFA",
+      "displayName": "Nongfa",
+      "code": "14_NONGFA",
+      "updateDate": "2025-08-30T09:00+09:00",
+      "page": "nongfa.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "kajiki",
+      "year": "2025",
+      "name": "KAJIKI",
+      "displayName": "Kajiki",
+      "code": "13_KAJIKI",
+      "updateDate": "2025-08-25T12:00Z",
+      "page": "kajiki.html",
+      "latestRun": "20250823T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-08-23",
+          "year": "2025",
+          "month": "08",
+          "day": "23",
+          "runs": [
+            {
+              "timestamp": "20250823T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_kajiki_20250823T06.png",
+                  "path": "../../../data/realtime/2025/kajiki/multi_track_kajiki_20250823T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_kajiki_20250823T06.png",
+                  "path": "../../../data/realtime/2025/kajiki/multi_mslp_kajiki_20250823T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_kajiki_20250823T06.png",
+                  "path": "../../../data/realtime/2025/kajiki/multi_mws_kajiki_20250823T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lingling",
+      "year": "2025",
+      "name": "LINGLING",
+      "displayName": "Lingling",
+      "code": "12_LINGLING",
+      "updateDate": "2025-08-21T09:00+09:00",
+      "page": "lingling.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "podul",
+      "year": "2025",
+      "name": "PODUL",
+      "displayName": "Podul",
+      "code": "11_PODUL",
+      "updateDate": "2025-08-13T12:00Z",
+      "page": "podul.html",
+      "latestRun": "20250810T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-08-10",
+          "year": "2025",
+          "month": "08",
+          "day": "10",
+          "runs": [
+            {
+              "timestamp": "20250810T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_podul_20250810T00.png",
+                  "path": "../../../data/realtime/2025/podul/multi_track_podul_20250810T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_podul_20250810T00.png",
+                  "path": "../../../data/realtime/2025/podul/multi_mslp_podul_20250810T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_podul_20250810T00.png",
+                  "path": "../../../data/realtime/2025/podul/multi_mws_podul_20250810T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bailu",
+      "year": "2025",
+      "name": "BAILU",
+      "displayName": "Bailu",
+      "code": "10_BAILU",
+      "updateDate": "2025-08-04T06:00Z",
+      "page": "bailu.html",
+      "latestRun": "20250803T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-08-03",
+          "year": "2025",
+          "month": "08",
+          "day": "03",
+          "runs": [
+            {
+              "timestamp": "20250803T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_BAILU_20250803T06.png",
+                  "path": "../../../data/realtime/2025/bailu/multi_track_BAILU_20250803T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_BAILU_20250803T06.png",
+                  "path": "../../../data/realtime/2025/bailu/multi_mslp_BAILU_20250803T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_BAILU_20250803T06.png",
+                  "path": "../../../data/realtime/2025/bailu/multi_mws_BAILU_20250803T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "krosa",
+      "year": "2025",
+      "name": "KROSA",
+      "displayName": "Krosa",
+      "code": "09_KROSA",
+      "updateDate": "2025-08-04T00:00Z",
+      "page": "krosa.html",
+      "latestRun": "20250724T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-24",
+          "year": "2025",
+          "month": "07",
+          "day": "24",
+          "runs": [
+            {
+              "timestamp": "20250724T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_KROSA_20250724T06.png",
+                  "path": "../../../data/realtime/2025/krosa/multi_track_KROSA_20250724T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_KROSA_20250724T06.png",
+                  "path": "../../../data/realtime/2025/krosa/multi_mslp_KROSA_20250724T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_KROSA_20250724T06.png",
+                  "path": "../../../data/realtime/2025/krosa/multi_mws_KROSA_20250724T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "co-may",
+      "year": "2025",
+      "name": "CO-MAY",
+      "displayName": "Co May",
+      "code": "08_CO-MAY",
+      "updateDate": "2025-07-30T18:00Z",
+      "page": "co-may.html",
+      "latestRun": "20250724T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-24",
+          "year": "2025",
+          "month": "07",
+          "day": "24",
+          "runs": [
+            {
+              "timestamp": "20250724T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_CO-MAY_20250724T00.png",
+                  "path": "../../../data/realtime/2025/co-may/multi_track_CO-MAY_20250724T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_CO-MAY_20250724T00.png",
+                  "path": "../../../data/realtime/2025/co-may/multi_mslp_CO-MAY_20250724T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_CO-MAY_20250724T00.png",
+                  "path": "../../../data/realtime/2025/co-may/multi_mws_CO-MAY_20250724T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "francisco",
+      "year": "2025",
+      "name": "FRANCISCO",
+      "displayName": "Francisco",
+      "code": "07_FRANCISCO",
+      "updateDate": "2025-07-25T00:00Z",
+      "page": "francisco.html",
+      "latestRun": "20250723T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-23",
+          "year": "2025",
+          "month": "07",
+          "day": "23",
+          "runs": [
+            {
+              "timestamp": "20250723T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_FRANCISCO_20250723T12.png",
+                  "path": "../../../data/realtime/2025/francisco/multi_track_FRANCISCO_20250723T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_FRANCISCO_20250723T12.png",
+                  "path": "../../../data/realtime/2025/francisco/multi_mslp_FRANCISCO_20250723T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_FRANCISCO_20250723T12.png",
+                  "path": "../../../data/realtime/2025/francisco/multi_mws_FRANCISCO_20250723T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wipha",
+      "year": "2025",
+      "name": "WIPHA",
+      "displayName": "Wipha",
+      "code": "06_WIPHA",
+      "updateDate": "2025-07-22T12:00Z",
+      "page": "wipha.html",
+      "latestRun": "20250718T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-18",
+          "year": "2025",
+          "month": "07",
+          "day": "18",
+          "runs": [
+            {
+              "timestamp": "20250718T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_WIPHA_20250718T12.png",
+                  "path": "../../../data/realtime/2025/wipha/multi_track_WIPHA_20250718T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_WIPHA_20250718T12.png",
+                  "path": "../../../data/realtime/2025/wipha/multi_mslp_WIPHA_20250718T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_WIPHA_20250718T12.png",
+                  "path": "../../../data/realtime/2025/wipha/multi_mws_WIPHA_20250718T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nari",
+      "year": "2025",
+      "name": "NARI",
+      "displayName": "Nari",
+      "code": "05_NARI",
+      "updateDate": "2025-07-14T18:00Z",
+      "page": "nari.html",
+      "latestRun": "20250713T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-13",
+          "year": "2025",
+          "month": "07",
+          "day": "13",
+          "runs": [
+            {
+              "timestamp": "20250713T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_NARI_20250713T00.png",
+                  "path": "../../../data/realtime/2025/nari/multi_track_NARI_20250713T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_NARI_20250713T00.png",
+                  "path": "../../../data/realtime/2025/nari/multi_mslp_NARI_20250713T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_NARI_20250713T00.png",
+                  "path": "../../../data/realtime/2025/nari/multi_mws_NARI_20250713T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "danas",
+      "year": "2025",
+      "name": "DANAS",
+      "displayName": "Danas",
+      "code": "04_DANAS",
+      "updateDate": "2025-07-08T00:00Z",
+      "page": "danas.html",
+      "latestRun": "20250705T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-05",
+          "year": "2025",
+          "month": "07",
+          "day": "05",
+          "runs": [
+            {
+              "timestamp": "20250705T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_DANAS_20250705T00.png",
+                  "path": "../../../data/realtime/2025/danas/multi_track_DANAS_20250705T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_DANAS_20250705T00.png",
+                  "path": "../../../data/realtime/2025/danas/multi_mslp_DANAS_20250705T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_DANAS_20250705T00.png",
+                  "path": "../../../data/realtime/2025/danas/multi_mws_DANAS_20250705T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mun",
+      "year": "2025",
+      "name": "MUN",
+      "displayName": "Mun",
+      "code": "03_MUN",
+      "updateDate": "2025-07-08T00:00Z",
+      "page": "mun.html",
+      "latestRun": "20250703T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-07-03",
+          "year": "2025",
+          "month": "07",
+          "day": "03",
+          "runs": [
+            {
+              "timestamp": "20250703T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_MUN_20250703T00.png",
+                  "path": "../../../data/realtime/2025/mun/multi_track_MUN_20250703T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_MUN_20250703T00.png",
+                  "path": "../../../data/realtime/2025/mun/multi_mslp_MUN_20250703T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_MUN_20250703T00.png",
+                  "path": "../../../data/realtime/2025/mun/multi_mws_MUN_20250703T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sepat",
+      "year": "2025",
+      "name": "SEPAT",
+      "displayName": "Sepat",
+      "code": "02_SEPAT",
+      "updateDate": "2025-06-24T18:00Z",
+      "page": "sepat.html",
+      "latestRun": "20250623T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-06-23",
+          "year": "2025",
+          "month": "06",
+          "day": "23",
+          "runs": [
+            {
+              "timestamp": "20250623T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_SEPAT_20250623T06.png",
+                  "path": "../../../data/realtime/2025/sepat/multi_track_SEPAT_20250623T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_SEPAT_20250623T06.png",
+                  "path": "../../../data/realtime/2025/sepat/multi_mslp_SEPAT_20250623T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_SEPAT_20250623T06.png",
+                  "path": "../../../data/realtime/2025/sepat/multi_mws_SEPAT_20250623T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wutip",
+      "year": "2025",
+      "name": "WUTIP",
+      "displayName": "Wutip",
+      "code": "01_WUTIP",
+      "updateDate": "2025-06-14T06:00Z",
+      "page": "wutip.html",
+      "latestRun": "20250611T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2025-06-11",
+          "year": "2025",
+          "month": "06",
+          "day": "11",
+          "runs": [
+            {
+              "timestamp": "20250611T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_WUTIP_20250611T06.png",
+                  "path": "../../../data/realtime/2025/wutip/multi_track_WUTIP_20250611T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_WUTIP_20250611T06.png",
+                  "path": "../../../data/realtime/2025/wutip/multi_mslp_WUTIP_20250611T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_WUTIP_20250611T06.png",
+                  "path": "../../../data/realtime/2025/wutip/multi_mws_WUTIP_20250611T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

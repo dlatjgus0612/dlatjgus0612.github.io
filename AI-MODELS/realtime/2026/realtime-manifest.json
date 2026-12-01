@@ -1,0 +1,1062 @@
+{
+  "generatedAt": "2026-11-27T06:06:59Z",
+  "schemaVersion": 1,
+  "year": "2026",
+  "root": "AI-MODELS/realtime/2026",
+  "dataTypes": [
+    "track",
+    "mslp",
+    "mws"
+  ],
+  "contact": {
+    "github": "https://github.com/dlatjgus0612",
+    "email": "ish@typhoon.kr"
+  },
+  "activeSlug": "cempaka",
+  "storms": [
+    {
+      "slug": "cempaka",
+      "year": "2026",
+      "name": "CEMPAKA",
+      "displayName": "Cempaka",
+      "code": "32_CEMPAKA",
+      "updateDate": "2026-11-11T00:00Z",
+      "page": "cempaka.html",
+      "latestRun": "20261107T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-11-07",
+          "year": "2026",
+          "month": "11",
+          "day": "07",
+          "runs": [
+            {
+              "timestamp": "20261107T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_cempaka_20261107T06.png",
+                  "path": "../../../data/realtime/2026/cempaka/multi_track_cempaka_20261107T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_cempaka_20261107T06.png",
+                  "path": "../../../data/realtime/2026/cempaka/multi_mslp_cempaka_20261107T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_cempaka_20261107T06.png",
+                  "path": "../../../data/realtime/2026/cempaka/multi_mws_cempaka_20261107T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "in-fa",
+      "year": "2026",
+      "name": "IN-FA",
+      "displayName": "In Fa",
+      "code": "31_IN-FA",
+      "updateDate": "2026-10-27T12:00Z",
+      "page": "in-fa.html",
+      "latestRun": "20261024T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-10-24",
+          "year": "2026",
+          "month": "10",
+          "day": "24",
+          "runs": [
+            {
+              "timestamp": "20261024T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_in-fa_20261024T00.png",
+                  "path": "../../../data/realtime/2026/in-fa/multi_track_in-fa_20261024T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_in-fa_20261024T00.png",
+                  "path": "../../../data/realtime/2026/in-fa/multi_mslp_in-fa_20261024T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_in-fa_20261024T00.png",
+                  "path": "../../../data/realtime/2026/in-fa/multi_mws_in-fa_20261024T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "champi",
+      "year": "2026",
+      "name": "CHAMPI",
+      "displayName": "Champi",
+      "code": "30_CHAMPI",
+      "updateDate": "2026-10-26T00:00Z",
+      "page": "champi.html",
+      "latestRun": "20261015T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-10-15",
+          "year": "2026",
+          "month": "10",
+          "day": "15",
+          "runs": [
+            {
+              "timestamp": "20261015T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_champi_20261015T12.png",
+                  "path": "../../../data/realtime/2026/champi/multi_track_champi_20261015T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_champi_20261015T12.png",
+                  "path": "../../../data/realtime/2026/champi/multi_mslp_champi_20261015T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_champi_20261015T12.png",
+                  "path": "../../../data/realtime/2026/champi/multi_mws_champi_20261015T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nolo",
+      "year": "2026",
+      "name": "NOLO",
+      "displayName": "Nolo",
+      "code": "29_NOLO",
+      "updateDate": "2026-10-11T12:00Z",
+      "page": "nolo.html",
+      "latestRun": "20260924T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-09-24",
+          "year": "2026",
+          "month": "09",
+          "day": "24",
+          "runs": [
+            {
+              "timestamp": "20260924T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_nolo_20260924T00.png",
+                  "path": "../../../data/realtime/2026/nolo/multi_track_nolo_20260924T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_nolo_20260924T00.png",
+                  "path": "../../../data/realtime/2026/nolo/multi_mslp_nolo_20260924T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_nolo_20260924T00.png",
+                  "path": "../../../data/realtime/2026/nolo/multi_mws_nolo_20260924T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "koguma",
+      "year": "2026",
+      "name": "KOGUMA",
+      "displayName": "Koguma",
+      "code": "28_KOGUMA",
+      "updateDate": "2026-10-13T18:00Z",
+      "page": "koguma.html",
+      "latestRun": "20261005T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-10-05",
+          "year": "2026",
+          "month": "10",
+          "day": "05",
+          "runs": [
+            {
+              "timestamp": "20261005T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_koguma_20261005T06.png",
+                  "path": "../../../data/realtime/2026/koguma/multi_track_koguma_20261005T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_koguma_20261005T06.png",
+                  "path": "../../../data/realtime/2026/koguma/multi_mslp_koguma_20261005T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_koguma_20261005T06.png",
+                  "path": "../../../data/realtime/2026/koguma/multi_mws_koguma_20261005T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "choi-wan",
+      "year": "2026",
+      "name": "CHOI-WAN",
+      "displayName": "Choi Wan",
+      "code": "27_CHOI-WAN",
+      "updateDate": "2026-10-06T18:00Z",
+      "page": "choi-wan.html",
+      "latestRun": "20261001T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-10-01",
+          "year": "2026",
+          "month": "10",
+          "day": "01",
+          "runs": [
+            {
+              "timestamp": "20261001T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_choi-wan_20261001T00.png",
+                  "path": "../../../data/realtime/2026/choi-wan/multi_track_choi-wan_20261001T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_choi-wan_20261001T00.png",
+                  "path": "../../../data/realtime/2026/choi-wan/multi_mslp_choi-wan_20261001T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_choi-wan_20261001T00.png",
+                  "path": "../../../data/realtime/2026/choi-wan/multi_mws_choi-wan_20261001T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "surigae",
+      "year": "2026",
+      "name": "SURIGAE",
+      "displayName": "Surigae",
+      "code": "26_SURIGAE",
+      "updateDate": "2026-10-01T06:00Z",
+      "page": "surigae.html",
+      "latestRun": "20260923T18",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-09-23",
+          "year": "2026",
+          "month": "09",
+          "day": "23",
+          "runs": [
+            {
+              "timestamp": "20260923T18",
+              "hour": "18",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_surigae_20260923T18.png",
+                  "path": "../../../data/realtime/2026/surigae/multi_track_surigae_20260923T18.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_surigae_20260923T18.png",
+                  "path": "../../../data/realtime/2026/surigae/multi_mslp_surigae_20260923T18.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_surigae_20260923T18.png",
+                  "path": "../../../data/realtime/2026/surigae/multi_mws_surigae_20260923T18.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dujuan",
+      "year": "2026",
+      "name": "DUJUAN",
+      "displayName": "Dujuan",
+      "code": "25_DUJUAN",
+      "updateDate": "2026-09-21T18:00Z",
+      "page": "dujuan.html",
+      "latestRun": "20260916T18",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-09-16",
+          "year": "2026",
+          "month": "09",
+          "day": "16",
+          "runs": [
+            {
+              "timestamp": "20260916T18",
+              "hour": "18",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_dujuan_20260916T18.png",
+                  "path": "../../../data/realtime/2026/dujuan/multi_track_dujuan_20260916T18.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_dujuan_20260916T18.png",
+                  "path": "../../../data/realtime/2026/dujuan/multi_mslp_dujuan_20260916T18.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_dujuan_20260916T18.png",
+                  "path": "../../../data/realtime/2026/dujuan/multi_mws_dujuan_20260916T18.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "krovanh",
+      "year": "2026",
+      "name": "KROVANH",
+      "displayName": "Krovanh",
+      "code": "24_KROVANH",
+      "updateDate": "2026-09-04T18:00Z",
+      "page": "krovanh.html",
+      "latestRun": "20260901T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-09-01",
+          "year": "2026",
+          "month": "09",
+          "day": "01",
+          "runs": [
+            {
+              "timestamp": "20260901T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_krovanh_20260901T06.png",
+                  "path": "../../../data/realtime/2026/krovanh/multi_track_krovanh_20260901T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_krovanh_20260901T06.png",
+                  "path": "../../../data/realtime/2026/krovanh/multi_mslp_krovanh_20260901T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_krovanh_20260901T06.png",
+                  "path": "../../../data/realtime/2026/krovanh/multi_mws_krovanh_20260901T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bang-lang",
+      "year": "2026",
+      "name": "BANG-LANG",
+      "displayName": "Bang Lang",
+      "code": "23_BANG-LANG",
+      "updateDate": "2026-08-30T18:00Z",
+      "page": "bang-lang.html",
+      "latestRun": "20260828T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-28",
+          "year": "2026",
+          "month": "08",
+          "day": "28",
+          "runs": [
+            {
+              "timestamp": "20260828T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_bang-lang_20260828T06.png",
+                  "path": "../../../data/realtime/2026/bang-lang/multi_track_bang-lang_20260828T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_bang-lang_20260828T06.png",
+                  "path": "../../../data/realtime/2026/bang-lang/multi_mslp_bang-lang_20260828T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_bang-lang_20260828T06.png",
+                  "path": "../../../data/realtime/2026/bang-lang/multi_mws_bang-lang_20260828T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "etau",
+      "year": "2026",
+      "name": "ETAU",
+      "displayName": "Etau",
+      "code": "22_ETAU",
+      "updateDate": "2026-08-30T18:00Z",
+      "page": "etau.html",
+      "latestRun": "20260827T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-27",
+          "year": "2026",
+          "month": "08",
+          "day": "27",
+          "runs": [
+            {
+              "timestamp": "20260827T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_etau_20260827T12.png",
+                  "path": "../../../data/realtime/2026/etau/multi_track_etau_20260827T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_etau_20260827T12.png",
+                  "path": "../../../data/realtime/2026/etau/multi_mslp_etau_20260827T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_etau_20260827T12.png",
+                  "path": "../../../data/realtime/2026/etau/multi_mws_etau_20260827T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "atsani",
+      "year": "2026",
+      "name": "ATSANI",
+      "displayName": "Atsani",
+      "code": "21_ATSANI",
+      "updateDate": "2026-08-25T18:00Z",
+      "page": "atsani.html",
+      "latestRun": "20260824T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-24",
+          "year": "2026",
+          "month": "08",
+          "day": "24",
+          "runs": [
+            {
+              "timestamp": "20260824T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_atsani_20260824T06.png",
+                  "path": "../../../data/realtime/2026/atsani/multi_track_atsani_20260824T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_atsani_20260824T06.png",
+                  "path": "../../../data/realtime/2026/atsani/multi_mslp_atsani_20260824T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_atsani_20260824T06.png",
+                  "path": "../../../data/realtime/2026/atsani/multi_mws_atsani_20260824T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gaenari",
+      "year": "2026",
+      "name": "GAENARI",
+      "displayName": "Gaenari",
+      "code": "20_GAENARI",
+      "updateDate": "2026-08-22T12:00+09:00",
+      "page": "gaenari.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "narra",
+      "year": "2026",
+      "name": "NARRA",
+      "displayName": "Narra",
+      "code": "19_NARRA",
+      "updateDate": "2026-08-26T06:00Z",
+      "page": "narra.html",
+      "latestRun": "20260822T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-22",
+          "year": "2026",
+          "month": "08",
+          "day": "22",
+          "runs": [
+            {
+              "timestamp": "20260822T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_narra_20260822T06.png",
+                  "path": "../../../data/realtime/2026/narra/multi_track_narra_20260822T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_narra_20260822T06.png",
+                  "path": "../../../data/realtime/2026/narra/multi_mslp_narra_20260822T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_narra_20260822T06.png",
+                  "path": "../../../data/realtime/2026/narra/multi_mws_narra_20260822T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "saudel",
+      "year": "2026",
+      "name": "SAUDEL",
+      "displayName": "Saudel",
+      "code": "18_SAUDEL",
+      "updateDate": "2026-09-02T06:00Z",
+      "page": "saudel.html",
+      "latestRun": "20260819T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-19",
+          "year": "2026",
+          "month": "08",
+          "day": "19",
+          "runs": [
+            {
+              "timestamp": "20260819T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_saudel_20260819T06.png",
+                  "path": "../../../data/realtime/2026/saudel/multi_track_saudel_20260819T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_saudel_20260819T06.png",
+                  "path": "../../../data/realtime/2026/saudel/multi_mslp_saudel_20260819T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_saudel_20260819T06.png",
+                  "path": "../../../data/realtime/2026/saudel/multi_mws_saudel_20260819T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nangka",
+      "year": "2026",
+      "name": "NANGKA",
+      "displayName": "Nangka",
+      "code": "17_NANGKA",
+      "updateDate": "2026-08-14T06:00Z",
+      "page": "nangka.html",
+      "latestRun": "20260812T12",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-12",
+          "year": "2026",
+          "month": "08",
+          "day": "12",
+          "runs": [
+            {
+              "timestamp": "20260812T12",
+              "hour": "12",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_nangka_20260812T12.png",
+                  "path": "../../../data/realtime/2026/nangka/multi_track_nangka_20260812T12.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_nangka_20260812T12.png",
+                  "path": "../../../data/realtime/2026/nangka/multi_mslp_nangka_20260812T12.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_nangka_20260812T12.png",
+                  "path": "../../../data/realtime/2026/nangka/multi_mws_nangka_20260812T12.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "peilou",
+      "year": "2026",
+      "name": "PEILOU",
+      "displayName": "Peilou",
+      "code": "16_PEILOU",
+      "updateDate": "2026-08-13T18:00Z",
+      "page": "peilou.html",
+      "latestRun": "20260812T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-12",
+          "year": "2026",
+          "month": "08",
+          "day": "12",
+          "runs": [
+            {
+              "timestamp": "20260812T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_peilou_20260812T00.png",
+                  "path": "../../../data/realtime/2026/peilou/multi_track_peilou_20260812T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_peilou_20260812T00.png",
+                  "path": "../../../data/realtime/2026/peilou/multi_mslp_peilou_20260812T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_peilou_20260812T00.png",
+                  "path": "../../../data/realtime/2026/peilou/multi_mws_peilou_20260812T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chan-hom",
+      "year": "2026",
+      "name": "CHAN-HOM",
+      "displayName": "Chan Hom",
+      "code": "15_CHAN-HOM",
+      "updateDate": "2026-08-12T00:00Z",
+      "page": "chan-hom.html",
+      "latestRun": "20260812T00",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-08-12",
+          "year": "2026",
+          "month": "08",
+          "day": "12",
+          "runs": [
+            {
+              "timestamp": "20260812T00",
+              "hour": "00",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_chan-hom_20260812T00.png",
+                  "path": "../../../data/realtime/2026/chan-hom/multi_track_chan-hom_20260812T00.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_chan-hom_20260812T00.png",
+                  "path": "../../../data/realtime/2026/chan-hom/multi_mslp_chan-hom_20260812T00.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_chan-hom_20260812T00.png",
+                  "path": "../../../data/realtime/2026/chan-hom/multi_mws_chan-hom_20260812T00.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kujira",
+      "year": "2026",
+      "name": "KUJIRA",
+      "displayName": "Kujira",
+      "code": "14_KUJIRA",
+      "updateDate": "2026-08-05T03:00+09:00",
+      "page": "kujira.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "dolphin",
+      "year": "2026",
+      "name": "DOLPHIN",
+      "displayName": "Dolphin",
+      "code": "13_DOLPHIN",
+      "updateDate": "2026-08-04T18:00Z",
+      "page": "dolphin.html",
+      "latestRun": "20260727T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-07-27",
+          "year": "2026",
+          "month": "07",
+          "day": "27",
+          "runs": [
+            {
+              "timestamp": "20260727T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_dolphin_20260727T06.png",
+                  "path": "../../../data/realtime/2026/dolphin/multi_track_dolphin_20260727T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_dolphin_20260727T06.png",
+                  "path": "../../../data/realtime/2026/dolphin/multi_mslp_dolphin_20260727T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_dolphin_20260727T06.png",
+                  "path": "../../../data/realtime/2026/dolphin/multi_mws_dolphin_20260727T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "noul",
+      "year": "2026",
+      "name": "NOUL",
+      "displayName": "Noul",
+      "code": "12_NOUL",
+      "updateDate": "2026-07-26T06:00Z",
+      "page": "noul.html",
+      "latestRun": "20260723T18",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-07-23",
+          "year": "2026",
+          "month": "07",
+          "day": "23",
+          "runs": [
+            {
+              "timestamp": "20260723T18",
+              "hour": "18",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_noul_20260723T18.png",
+                  "path": "../../../data/realtime/2026/noul/multi_track_noul_20260723T18.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_noul_20260723T18.png",
+                  "path": "../../../data/realtime/2026/noul/multi_mslp_noul_20260723T18.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_noul_20260723T18.png",
+                  "path": "../../../data/realtime/2026/noul/multi_mws_noul_20260723T18.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "haishen",
+      "year": "2026",
+      "name": "HAISHEN",
+      "displayName": "Haishen",
+      "code": "11_HAISHEN",
+      "updateDate": "2026-07-13T15:00+09:00",
+      "page": "haishen.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "maysak",
+      "year": "2026",
+      "name": "MAYSAK",
+      "displayName": "Maysak",
+      "code": "10_MAYSAK",
+      "updateDate": "2026-07-03T03:00+09:00",
+      "page": "maysak.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "bavi",
+      "year": "2026",
+      "name": "BAVI",
+      "displayName": "Bavi",
+      "code": "09_BAVI",
+      "updateDate": "2026-07-14T18:00Z",
+      "page": "bavi.html",
+      "latestRun": "20260707T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-07-07",
+          "year": "2026",
+          "month": "07",
+          "day": "07",
+          "runs": [
+            {
+              "timestamp": "20260707T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_bavi_20260707T06.png",
+                  "path": "../../../data/realtime/2026/bavi/multi_track_bavi_20260707T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_bavi_20260707T06.png",
+                  "path": "../../../data/realtime/2026/bavi/multi_mslp_bavi_20260707T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_bavi_20260707T06.png",
+                  "path": "../../../data/realtime/2026/bavi/multi_mws_bavi_20260707T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "higos",
+      "year": "2026",
+      "name": "HIGOS",
+      "displayName": "Higos",
+      "code": "08_HIGOS",
+      "updateDate": "2026-06-23T09:00+09:00",
+      "page": "higos.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "mekkhala",
+      "year": "2026",
+      "name": "MEKKHALA",
+      "displayName": "Mekkhala",
+      "code": "07_MEKKHALA",
+      "updateDate": "2026-06-20T03:00+09:00",
+      "page": "mekkhala.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "jangmi",
+      "year": "2026",
+      "name": "JANGMI",
+      "displayName": "Jangmi",
+      "code": "06_JANGMI",
+      "updateDate": "2026-05-27T09:00+09:00",
+      "page": "jangmi.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "hagupit",
+      "year": "2026",
+      "name": "HAGUPIT",
+      "displayName": "Hagupit",
+      "code": "05_HAGUPIT",
+      "updateDate": "2026-05-10T12:00Z",
+      "page": "hagupit.html",
+      "latestRun": "20260510T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-05-10",
+          "year": "2026",
+          "month": "05",
+          "day": "10",
+          "runs": [
+            {
+              "timestamp": "20260510T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_hagupit_20260510T06.png",
+                  "path": "../../../data/realtime/2026/hagupit/multi_track_hagupit_20260510T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_hagupit_20260510T06.png",
+                  "path": "../../../data/realtime/2026/hagupit/multi_mslp_hagupit_20260510T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_hagupit_20260510T06.png",
+                  "path": "../../../data/realtime/2026/hagupit/multi_mws_hagupit_20260510T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sinlaku",
+      "year": "2026",
+      "name": "SINLAKU",
+      "displayName": "Sinlaku",
+      "code": "04_SINLAKU",
+      "updateDate": "2026-04-18T18:00Z",
+      "page": "sinlaku.html",
+      "latestRun": "20260414T06",
+      "totalFiles": 3,
+      "dates": [
+        {
+          "date": "2026-04-14",
+          "year": "2026",
+          "month": "04",
+          "day": "14",
+          "runs": [
+            {
+              "timestamp": "20260414T06",
+              "hour": "06",
+              "files": {
+                "track": {
+                  "type": "track",
+                  "fileName": "multi_track_sinlaku_20260414T06.png",
+                  "path": "../../../data/realtime/2026/sinlaku/multi_track_sinlaku_20260414T06.png"
+                },
+                "mslp": {
+                  "type": "mslp",
+                  "fileName": "multi_mslp_sinlaku_20260414T06.png",
+                  "path": "../../../data/realtime/2026/sinlaku/multi_mslp_sinlaku_20260414T06.png"
+                },
+                "mws": {
+                  "type": "mws",
+                  "fileName": "multi_mws_sinlaku_20260414T06.png",
+                  "path": "../../../data/realtime/2026/sinlaku/multi_mws_sinlaku_20260414T06.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nuri",
+      "year": "2026",
+      "name": "NURI",
+      "displayName": "Nuri",
+      "code": "03_NURI",
+      "updateDate": "2026-03-11T03:00+09:00",
+      "page": "nuri.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "penha",
+      "year": "2026",
+      "name": "PENHA",
+      "displayName": "Penha",
+      "code": "02_PENHA",
+      "updateDate": "2026-02-04T21:00+09:00",
+      "page": "penha.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    },
+    {
+      "slug": "nokaen",
+      "year": "2026",
+      "name": "NOKAEN",
+      "displayName": "Nokaen",
+      "code": "01_NOKAEN",
+      "updateDate": "2026-01-15T15:00+09:00",
+      "page": "nokaen.html",
+      "latestRun": null,
+      "totalFiles": 0,
+      "dates": []
+    }
+  ]
+}
