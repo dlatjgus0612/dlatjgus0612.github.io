@@ -199,7 +199,7 @@ def build_year_manifest(year: str, named: list[dict], generated_at: str) -> dict
         "dataTypes": list(DATA_TYPES),
         "contact": {
             "github": "https://github.com/dlatjgus0612",
-            "email": "ish@typhoon.kr",
+            "email": "dlatjgus0612@gmail.com",
         },
         "activeSlug": active,
         "storms": storms,

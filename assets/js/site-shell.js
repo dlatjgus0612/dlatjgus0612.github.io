@@ -21,14 +21,12 @@
     { label: 'AI Prediction', href: root + '#ai-prediction', match: 'AI-MODELS' },
     { label: 'Research', href: root + '#research', match: 'research' },
     { label: 'Posters', href: root + '#posters', match: null },
-    { label: 'Monitoring', href: root + 'monitoring/', match: 'monitoring' },
     { label: 'Contact', href: root + '#contact', match: null }
   ];
 
   function isActive(item) {
     var path = window.location.pathname;
     if (item.match === 'AI-MODELS') return path.indexOf(rootPath + 'AI-MODELS') === 0;
-    if (item.match === 'monitoring') return path.indexOf(rootPath + 'monitoring') === 0;
     if (item.match === 'research') {
       return path.indexOf(rootPath + 'Ensemble') === 0 || path.indexOf(rootPath + 'Web') === 0;
     }

@@ -20,6 +20,7 @@ from pathlib import Path
 
 SOURCE = 'https://ish.typhoon.kr/AI-MODELS/realtime/'
 TYPES = ['track', 'mslp', 'mws']
+EMAIL = 'dlatjgus0612@gmail.com'   # 블로그 연락처 (원본 manifest의 메일을 덮어쓴다)
 
 ROOT = Path(__file__).resolve().parent.parent
 REALTIME = ROOT / 'AI-MODELS' / 'realtime'
@@ -108,6 +109,7 @@ def main():
             print(f"  {storm['slug']:<22} {run['timestamp']}")
         root_storms.append(trim(storm, run, '../../', folder))
 
+    root_manifest.setdefault('contact', {})['email'] = EMAIL
     root_manifest.update(generatedAt=now, dataTypes=TYPES, storms=root_storms)
     (REALTIME / 'realtime-manifest.json').write_text(
         json.dumps(root_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -119,6 +121,7 @@ def main():
             timestamp, folder = chosen.get(f"{year}-{storm['slug']}", (None, None))
             run = next((r for r in all_runs(storm) if r['timestamp'] == timestamp), None)
             storms.append(trim(storm, run, '../../../', folder))
+        manifest.setdefault('contact', {})['email'] = EMAIL
         manifest.update(generatedAt=now, dataTypes=TYPES, storms=storms)
         (REALTIME / year / 'realtime-manifest.json').write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

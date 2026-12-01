@@ -14,7 +14,7 @@ const DATA_TYPES = ['track', 'mslp', 'mws', 'mslp_error', 'mws_error'];
 const TYPE_MATCH_ORDER = [...DATA_TYPES].sort((a, b) => b.length - a.length);
 const CONTACT = {
   github: 'https://github.com/dlatjgus0612',
-  email: 'ish@typhoon.kr'
+  email: 'dlatjgus0612@gmail.com'
 };
 
 function argValue(name) {

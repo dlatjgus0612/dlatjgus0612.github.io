@@ -127,7 +127,7 @@ node tools/generate-realtime-manifest.mjs --write-pages=all
 - **폴백:** 매니페스트를 못 읽으면(예: 파일을 `file://` 로 직접 열 때) HTML 의 기존 내용이 그대로 보입니다.
   실제 동작은 웹서버(HTTP)에서 확인하세요: `python3 -m http.server 8000` → `http://localhost:8000`
 - **독립성:** 포스터/연구 자료 생성은 실시간 태풍 매니페스트와 분리되어 있어, 한쪽이 실패해도 다른 쪽엔 영향이 없습니다.
-- **연락처:** GitHub(`https://github.com/dlatjgus0612`), Email(`ish@typhoon.kr`) — 헤더/푸터에 노출.
+- **연락처:** GitHub(`https://github.com/dlatjgus0612`), Email(`dlatjgus0612@gmail.com`) — 헤더/푸터에 노출.
 
 ## 관련 파일
 
